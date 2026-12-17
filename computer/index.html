@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KONOHA SYSTEMS — Terminal d'archives ANBU</title>
+<style>
+@font-face{font-family:'VT323';src:url(data:font/woff2;base64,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) format('woff2');font-display:block}
+
+:root{
+  --fg:#ffffff; --hi:#ffffff; --dim:#c4c4c4; --faint:#6a6a6a;
+  --glow:0 0 1px rgba(255,255,255,.9),0 0 5px rgba(255,255,255,.4),0 0 14px rgba(255,255,255,.14);
+  --fs:19px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{
+  display:flex;align-items:center;justify-content:center;
+  background:#000;
+  font-family:'VT323','Courier New',monospace;color:var(--fg);
+  -webkit-user-select:none;user-select:none;
+}
+
+/* ---------- MONITEUR ---------- */
+.monitor{position:fixed;top:0;right:0;bottom:0;left:0;background:#000;overflow:hidden}
+.recess{position:absolute;top:0;right:0;bottom:0;left:0;background:#000}
+/* écran 4:3 de 1024 x 768 points, agrandi ou réduit pour remplir la fenêtre */
+.screen{position:absolute;left:50%;top:50%;width:1024px;height:768px;overflow:hidden;background:#000;
+  transform:translate(-50%,-50%) scale(var(--k,1));transform-origin:50% 50%}
+#rotateHint{position:fixed;left:0;right:0;bottom:max(4vh,16px);display:none;text-align:center;padding:0 1em;
+  font-size:17px;letter-spacing:.06em;color:#7a7a7a;pointer-events:none}
+body.portrait #rotateHint{display:block}
+
+
+/* ---------- TUBE ---------- */
+#tube{position:absolute;top:0;right:0;bottom:0;left:0;font-size:var(--fs);line-height:1.13;color:var(--fg);text-shadow:var(--glow);transform-origin:50% 50%;
+  background:#000}
+.screen:not(.on) #tube{visibility:hidden}
+#tube::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:#fff;opacity:0;pointer-events:none;z-index:50}
+#tube.turning-on{animation:crtOn .9s cubic-bezier(.2,.7,.2,1) both}
+#tube.turning-on::after{animation:flashOut .9s ease-out both}
+#tube.turning-off{animation:crtOff .55s cubic-bezier(.6,0,.9,.4) forwards}
+#tube.turning-off::after{animation:flashIn .55s ease-in forwards}
+@keyframes crtOn{0%{transform:scale(.85,.003)}30%{transform:scale(1,.003)}55%{transform:scale(1,1.05)}75%{transform:scale(1,.985)}100%{transform:scale(1,1)}}
+@keyframes flashOut{0%{opacity:1}40%{opacity:.9}100%{opacity:0}}
+@keyframes crtOff{0%{transform:scale(1,1)}55%{transform:scale(1,.004)}100%{transform:scale(0,.004)}}
+@keyframes flashIn{0%{opacity:0}40%{opacity:.9}100%{opacity:1}}
+.afterglow{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff;
+  box-shadow:0 0 18px 7px rgba(255,255,255,.6);opacity:0;pointer-events:none;z-index:30}
+.afterglow.show{animation:ag 1.7s ease-out forwards}
+@keyframes ag{0%,30%{opacity:0;transform:scale(1)}34%{opacity:1}100%{opacity:0;transform:scale(.2)}}
+
+#offHint{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;text-align:center;padding:1em;cursor:pointer;z-index:2;
+  font-size:var(--fs);color:#6e6e6e;letter-spacing:.08em}
+#offHint span{animation:blink 1.8s steps(1) infinite}
+.screen.on #offHint{display:none}
+
+.phos{position:absolute;top:0;right:0;bottom:0;left:0;animation:flicker 3.7s infinite}
+@keyframes flicker{0%,100%{opacity:1}8%{opacity:.965}9%{opacity:1}47%{opacity:.98}48%{opacity:1}73%{opacity:.955}74%{opacity:.995}}
+
+/* ---------- EFFETS CRT ---------- */
+.fx{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none}
+#noise{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;mix-blend-mode:screen;z-index:20}
+.scan{z-index:21;background:linear-gradient(to bottom,rgba(255,255,255,0) 0,rgba(255,255,255,0) 50%,rgba(0,0,0,.24) 50%,rgba(0,0,0,.24) 100%);background-size:100% 3px}
+.dots{z-index:22;background-image:radial-gradient(circle at center,rgba(0,0,0,0) .75px,rgba(0,0,0,.34) 1.3px);background-size:3px 3px}
+.roll{z-index:23;left:0;right:0;top:-30%;height:26%;
+  background:linear-gradient(to bottom,transparent,rgba(255,255,255,.035) 40%,rgba(255,255,255,.065) 50%,rgba(255,255,255,.035) 60%,transparent);
+  animation:roll 8s linear infinite}
+@keyframes roll{to{transform:translateY(520%)}}
+.vig{z-index:24;background:radial-gradient(ellipse at center,transparent 66%,rgba(0,0,0,.3) 88%,rgba(0,0,0,.65) 100%)}
+.screen:not(.on) .roll{display:none}
+.screen.fx-off #noise,.screen.fx-off .scan,.screen.fx-off .dots,.screen.fx-off .roll{display:none}
+.screen.fx-off .phos{animation:none}
+
+/* ---------- ÉCRANS ---------- */
+.layer{position:absolute;top:0;right:0;bottom:0;left:0;display:none;padding:1.1em 1.5em;overflow:hidden}
+.layer.active{display:block}
+.hi{color:var(--hi)}
+.dim{color:var(--dim)}
+.inv{background:var(--fg);color:#000;text-shadow:none}
+.blink{animation:blink 1.06s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cursor{display:inline-block;width:.5em;height:.95em;background:var(--fg);vertical-align:-.12em;animation:blink 1.06s steps(1) infinite;box-shadow:0 0 6px rgba(255,255,255,.5)}
+.inv .cursor,.redact .cursor{background:#0a0a0a;box-shadow:none}
+
+#scr-bios{white-space:pre-wrap}
+.bios-logo{position:absolute;top:1.1em;right:1.5em;border:3px double var(--fg);padding:.25em .7em .35em;text-align:center;line-height:1;letter-spacing:.15em}
+.bios-logo .ks{font-size:2.6em;letter-spacing:.05em;line-height:.9}
+.bios-foot{position:absolute;left:1.5em;bottom:1em;color:var(--dim)}
+#skip{position:absolute;right:1.5em;bottom:1em;color:var(--dim);cursor:pointer;z-index:6;font-size:.9em}
+#skip:hover{color:var(--hi)}
+
+#scr-load.active{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1em;text-align:center}
+.pix{--px:10px;display:grid;gap:calc(var(--px)*.3);grid-auto-rows:var(--px)}
+.pix i{display:block;width:var(--px);height:var(--px)}
+.pix i.on{background:var(--fg);box-shadow:0 0 6px rgba(255,255,255,.55);animation:pixIn .2s steps(2) both}
+@keyframes pixIn{from{opacity:0}to{opacity:1}}
+.lsub{letter-spacing:.2em}
+.lbar{width:min(30em,82%);height:1.15em;border:2px solid var(--fg);padding:3px;box-shadow:0 0 8px rgba(255,255,255,.3)}
+.lbar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--fg) 0 .55em,transparent .55em .72em)}
+.lmsg{min-height:1.2em;color:var(--dim)}
+
+.box2{border:4px double var(--fg);padding:.9em 1.4em;max-width:42em;margin:52px auto 0;white-space:pre-wrap;box-shadow:0 0 10px rgba(255,255,255,.2),inset 0 0 10px rgba(255,255,255,.08)}
+.box2 .title{display:block;text-align:center;margin:-.2em -.4em .8em}
+.big{font-size:1.6em;line-height:1}
+
+/* ---------- INTERFACE PRINCIPALE ---------- */
+#scr-main{grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:.45em;padding:1em 1.4em .9em}
+#scr-main.active{display:grid}
+.topbar{display:flex;justify-content:space-between;gap:1em;padding:0 .5em;white-space:nowrap;overflow:hidden;box-shadow:0 0 12px rgba(255,255,255,.35)}
+.pathbar{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panes{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:1em;min-height:0;padding-top:.55em}
+.pane{position:relative;border:4px double var(--fg);padding:.8em .55em .45em;min-height:0;display:flex;flex-direction:column;
+  box-shadow:0 0 7px rgba(255,255,255,.25),inset 0 0 7px rgba(255,255,255,.12)}
+.ptitle{position:absolute;top:-.66em;left:50%;transform:translateX(-50%);padding:0 .5em;white-space:nowrap;max-width:88%;overflow:hidden;text-overflow:ellipsis}
+.lhead,.row{display:grid;grid-template-columns:1ch minmax(0,1fr) 8ch 8ch;column-gap:1ch;padding:0 .35em;white-space:nowrap}
+.lhead{color:var(--dim);border-bottom:1px dashed var(--faint);margin-bottom:.25em}
+.lhead .s,.lhead .d,.row .s,.row .d{text-align:right}
+.list{position:relative;overflow-y:auto;overflow-x:hidden;flex:1;min-height:0}
+.row{cursor:pointer}
+.row .n{overflow:hidden;text-overflow:ellipsis}
+.row.dir .n{color:var(--hi)}
+.row.sel{background:var(--fg);color:#000;text-shadow:none}
+.row.sel .n{color:#000}
+@media (hover:hover){.row:hover:not(.sel){background:rgba(255,255,255,.08)}}
+
+.vbox{position:relative;flex:1;min-height:0;display:flex}
+.viewer{position:relative;flex:1;overflow-y:auto;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;padding:.15em .45em .9em;
+  -webkit-user-select:text;user-select:text;cursor:default}
+.viewer b{font-weight:normal;color:var(--hi);text-shadow:0 0 2px #fff,0 0 9px rgba(255,255,255,.5)}
+.list,.viewer{scrollbar-width:thin;scrollbar-color:var(--dim) #111}
+.list::-webkit-scrollbar,.viewer::-webkit-scrollbar{width:.55em}
+.list::-webkit-scrollbar-track,.viewer::-webkit-scrollbar-track{background:#111}
+.list::-webkit-scrollbar-thumb,.viewer::-webkit-scrollbar-thumb{background:var(--dim)}
+
+.redact{background:var(--fg);color:transparent;text-shadow:none;cursor:pointer;box-shadow:0 0 6px rgba(255,255,255,.35)}
+@media (hover:hover){.redact:not(.open):hover{background:var(--hi);outline:1px dashed var(--fg);outline-offset:2px}}
+.redact.scr,.redact.open,.redact.denied{background:transparent;color:var(--hi);text-shadow:var(--glow);box-shadow:none}
+.redact.open{cursor:text;text-decoration:underline dotted;text-underline-offset:3px}
+.redact.denied{animation:blink .22s steps(1) 4}
+.burn{color:transparent;text-shadow:none;background-image:radial-gradient(circle,var(--dim) .9px,transparent 1.35px);background-size:4px 4px}
+
+.stamp{position:absolute;top:.6em;right:.9em;border:3px solid var(--fg);padding:0 .45em;letter-spacing:.14em;pointer-events:none;
+  transform:rotate(-8deg);opacity:.85;background:rgba(0,0,0,.45);animation:stampIn .28s cubic-bezier(.3,1.6,.6,1) both;z-index:3}
+@keyframes stampIn{from{transform:rotate(-8deg) scale(2.3);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:.85}}
+
+.poster{display:block;border:4px double var(--fg);max-width:24em;margin:.4em 0 .2em;padding:.7em 1em;text-align:center;
+  box-shadow:0 0 8px rgba(255,255,255,.2)}
+.poster .big{font-size:2em;letter-spacing:.12em}
+
+.photo-wrap{position:relative;display:block;width:min(20em,100%);border:4px double var(--fg);line-height:0;margin:.35em 0}
+.photo{display:block;width:100%;height:auto;image-rendering:crisp-edges;image-rendering:pixelated;animation:scanin 2.2s steps(30) both}
+.photo.now{animation:none}
+@keyframes scanin{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.ptag{position:absolute;line-height:1.1;background:rgba(0,0,0,.72);padding:0 .35em;font-size:.85em}
+.ptag.tl{left:.35em;top:.3em}.ptag.tr{right:.35em;top:.3em}.ptag.bl{left:.35em;bottom:.3em}
+.rec{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--fg);margin-right:.35em;vertical-align:.05em;animation:blink 1s steps(1) infinite}
+
+.mbar{display:inline-block;width:12em;max-width:50%;height:.8em;border:1px solid var(--fg);padding:2px;vertical-align:-.05em}
+.mbar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--fg) 0 .4em,transparent .4em .55em)}
+
+.pwline{display:flex;align-items:baseline;gap:.6ch;margin-top:.3em;cursor:text}
+#pw{background:transparent;border:none;outline:none;color:var(--hi);font:inherit;text-shadow:var(--glow);text-transform:uppercase;
+  caret-color:transparent;width:1ch;padding:0;letter-spacing:0;-webkit-user-select:text;user-select:text}
+.shake{animation:shake .3s linear}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+
+.status{display:flex;justify-content:space-between;gap:1.5em;white-space:nowrap;overflow:hidden;color:var(--dim);border-top:1px dashed var(--faint);padding-top:.25em}
+.status .l{overflow:hidden;text-overflow:ellipsis;color:var(--fg)}
+.fkeys{display:flex;flex-wrap:wrap;gap:.2em 1.1em}
+.fk{cursor:pointer;white-space:nowrap;background:none;border:none;color:inherit;font:inherit;text-shadow:inherit;padding:0}
+.fk b{font-weight:normal;color:var(--fg);margin-right:.15em}
+.fk span{display:inline-block;background:var(--fg);color:#000;text-shadow:none;padding:0 .35em}
+.fk:hover span{background:var(--hi)}
+.fk.off span{background:var(--faint);color:var(--fg)}
+
+.modal{position:absolute;top:0;right:0;bottom:0;left:0;display:none;place-items:center;background:rgba(0,0,0,.74);z-index:10;padding:1em}
+.modal.show{display:grid}
+.mbox{border:4px double var(--fg);background:#000;padding:.9em 1.5em;max-width:100%;max-height:100%;overflow:auto;white-space:pre-wrap;
+  box-shadow:0 0 22px rgba(255,255,255,.2)}
+.alarm{position:absolute;top:0;right:0;bottom:0;left:0;display:none;place-items:center;text-align:center;z-index:12;white-space:pre-wrap;font-size:1.25em;padding:1em}
+.alarm.show{display:grid;animation:alarmflash 1s steps(1) infinite}
+@keyframes alarmflash{0%{background:var(--fg);color:#000;text-shadow:none}50%{background:#000;color:var(--fg);text-shadow:var(--glow)}}
+
+@media (prefers-reduced-motion:reduce){
+  .phos,.roll{animation:none}
+  .alarm.show{animation:none;background:var(--fg);color:#0a0a0a;text-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="monitor">
+  <div class="recess">
+    <div class="screen" id="screen">
+      <div id="offHint"><span>[ appuyez sur une touche ou cliquez pour allumer ]</span></div>
+      <div id="tube">
+        <div class="phos">
+          <div class="layer" id="scr-bios"></div>
+          <div class="layer" id="scr-load"></div>
+          <div class="layer" id="scr-login"></div>
+          <div class="layer" id="scr-main">
+            <div class="topbar inv"><span>ANBU-OS 2.1 &nbsp;·&nbsp; ARCHIVES SÉCURISÉES</span><span class="c">AGENT ANBU-03 « LOUP »</span><span id="clock">--:--:--</span></div>
+            <div class="pathbar"><span id="path">C:\</span><span class="cursor"></span></div>
+            <div class="panes">
+              <div class="pane">
+                <div class="ptitle inv" id="ptl">OZETSU</div>
+                <div class="lhead"><span></span><span>Nom</span><span class="s">Taille</span><span class="d">Date</span></div>
+                <div class="list" id="list"></div>
+              </div>
+              <div class="pane">
+                <div class="ptitle inv" id="vtl">LECTEUR</div>
+                <div class="vbox" id="vbox"><div class="viewer" id="viewer"></div></div>
+              </div>
+            </div>
+            <div class="status"><span class="l" id="stl"></span><span id="str"></span></div>
+            <div class="fkeys" id="fkeys">
+              <button class="fk" data-k="F1"><b>F1</b><span>Aide</span></button>
+              <button class="fk" data-k="F2" id="fkfx"><b>F2</b><span>Effets</span></button>
+              <button class="fk" data-k="F3"><b>F3</b><span>Lire</span></button>
+              <button class="fk" data-k="Backspace"><b>RET</b><span>Retour</span></button>
+              <button class="fk" data-k="F8" id="fksnd"><b>F8</b><span>Son</span></button>
+              <button class="fk" data-k="F9"><b>F9</b><span>Plein écran</span></button>
+              <button class="fk" data-k="F10"><b>F10</b><span>Éteindre</span></button>
+            </div>
+            <div class="modal" id="help"><div class="mbox"><span class="inv"> AIDE — ANBU-OS 2.1 </span>
+
+<span class="hi">Haut / Bas</span> ........ sélectionner
+<span class="hi">ENTRÉE</span> ............ ouvrir le dossier ou le fichier
+<span class="hi">RETOUR ARRIÈRE</span> .... revenir au dossier parent
+<span class="hi">PAGE PRÉC/SUIV</span> .... faire défiler le document
+<span class="hi">ESPACE</span> ............ afficher tout le texte d'un coup
+<span class="hi">F2</span> ................ effets d'écran (on / off)
+<span class="hi">F8</span> ................ son (on / off)
+<span class="hi">F9</span> ................ plein écran (on / off)
+<span class="hi">F10</span> ............... éteindre le terminal
+
+À la souris : un clic ouvre, la molette fait défiler.
+Les barres <span class="redact" style="cursor:default">XXXXXX</span> se déchiffrent d'un clic,
+si votre niveau d'accès le permet.
+
+<span class="dim blink">[ appuyez sur une touche ]</span></div></div>
+            <div class="alarm" id="alarm"><div><span class="big">ALERTE — TENTATIVE D'INTRUSION</span>
+
+Trois clés invalides.
+Incident transmis au quartier général de l'ANBU.
+
+Terminal verrouillé : <span class="cd">10</span> s</div></div>
+          </div>
+        </div>
+        <div id="skip" hidden>[ESPACE] passer le démarrage</div>
+      </div>
+      <canvas id="noise"></canvas>
+      <div class="fx scan"></div>
+      <div class="fx dots"></div>
+      <div class="fx roll"></div>
+      <div class="fx vig"></div>
+      <div class="afterglow" id="afterglow"></div>
+    </div>
+  </div>
+</div>
+<div id="rotateHint">Tournez l'appareil à l'horizontale pour agrandir l'écran</div>
+<noscript><p style="position:fixed;left:0;right:0;bottom:0;text-align:center;color:#ccc">JavaScript est nécessaire pour allumer le terminal.</p></noscript>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   DOSSIER — tout le contenu est ici, facile à modifier.
+   Mise en forme dans les textes :
+     # Titre #        ligne de titre en vidéo inversée
+     [[texte]]        passage masqué, déchiffrable d'un clic
+     [[!texte]]       passage masqué NIVEAU 5 (après ouverture du dossier scellé)
+     {{texte}}        passage brûlé / illisible
+     **texte**        texte en surbrillance
+   ===================================================================== */
+
+const CLE_DOSSIER_SCELLE = 'KUROHA';
+
+const F = (name, date, content, extra = {}) => ({ name, type: 'txt', date, content, ...extra });
+const D = (name, date, desc, children, extra = {}) => ({ name, type: 'dir', date, desc, children, ...extra });
+
+const FS = D('OZETSU', '15.03.62', '', [
+
+F('LISEZ-MOI.TXT', '15.03.62', `# TERMINAL D'ARCHIVES DE L'ANBU #
+
+Vous consultez le dossier du déserteur **OZETSU**.
+Classification : SECRET - diffusion restreinte.
+
+COMMANDES
+  Haut / Bas ........ sélectionner
+  ENTRÉE ............ ouvrir un dossier / un fichier
+  RETOUR ARRIÈRE .... dossier parent
+  ESPACE ............ afficher tout le texte
+  F1 ................ aide
+  F2 ................ effets d'écran
+  F8 ................ son
+  F9 ................ plein écran
+  F10 ............... éteindre le terminal
+
+La souris fonctionne aussi : un clic ouvre.
+
+Les passages [[masqués]] peuvent être déchiffrés
+d'un clic, selon votre niveau d'accès.
+
+Le dossier 99_CLASSIFIE est scellé.
+Seule la clé personnelle du sujet peut l'ouvrir.
+
+Tout accès à ce terminal est journalisé.`, { stamp: null }),
+
+D('01_IDENTITE', '15.03.62', 'Identité, signalement et états de service du sujet.', [
+
+F('FICHE_SIGNALETIQUE.TXT', '15.03.62', `# FICHE SIGNALÉTIQUE - NUKENIN #
+
+NOM ................ **OZETSU**
+CLAN ............... [[!non répertorié - registre falsifié]]
+VILLAGE D'ORIGINE .. Konoha, Pays du Feu
+ANCIEN GRADE ....... Jōnin
+AFFECTATION ........ Division du Renseignement,
+                     cellule de cryptographie
+STATUT ACTUEL ...... DÉSERTEUR - TRAÎTRE
+RANG DE MENACE ..... A  (réévalué, auparavant B)
+
+SIGNALEMENT
+  Âge estimé ....... 29 ans
+  Taille ........... 1,78 m
+  Cheveux .......... noirs, mi-longs, attachés
+  Yeux ............. gris pâle
+  Marque ........... cicatrice en croix sur le
+                     dos de la main gauche
+  Bandeau .......... symbole rayé d'un trait
+
+SPÉCIALITÉS
+  - Infiltration et techniques de dissimulation
+  - Falsification de sceaux et de documents
+  - Chiffrement et déchiffrement
+  - Poisons paralysants
+
+CONDUITE À TENIR
+  Ne jamais engager le sujet seul. Il connaît
+  les protocoles de patrouille et les codes de
+  transmission en vigueur jusqu'au [[14e jour du 3e mois]].`),
+
+{ name: 'PHOTO_SURVEILLANCE.IMG', type: 'img', date: '14.03.62',
+  pre: `> Lecture de PHOTO_SURVEILLANCE.IMG
+> Format : 160 x 120 points, 1 bit
+> Source : caméra de sceau n° 4, Porte Est
+`,
+  content: `SOURCE ...... caméra de sceau n° 4, Porte Est
+HORODATAGE .. 3e mois, 13e jour - 23:47:12
+QUALITÉ ..... dégradée (interférence de chakra)
+
+NOTE
+Seul cliché connu du sujet la nuit de la
+désertion. Visage dissimulé sous la capuche.
+L'identification repose sur la démarche et sur
+[[la cicatrice visible sur l'image 2, effacée]].` },
+
+F('ETATS_DE_SERVICE.TXT', '15.03.62', `# ÉTATS DE SERVICE - OZETSU #
+
+An 45 .. Diplômé de l'Académie (classé 3e)
+An 47 .. Promu chūnin
+An 52 .. Promu jōnin
+An 54 .. Entre à la Division du Renseignement
+An 58 .. Chef de la cellule de cryptographie
+An 61 .. Décoré pour le démantèlement d'un
+         réseau d'espions à la frontière Nord
+An 62 .. **DÉSERTION**
+
+MISSIONS ACCOMPLIES
+  Rang S ...... 2
+  Rang A ...... 31
+  Rang B ...... 64
+
+ÉVALUATION DE SON SUPÉRIEUR (An 61)
+  « Brillant, méthodique, d'une loyauté
+  irréprochable. Pose cependant beaucoup de
+  questions sur [[les archives du Conseil]]. »
+
+  Note ajoutée après la désertion :
+  « Nous aurions dû voir les signes. »`)
+]),
+
+D('02_CHRONOLOGIE', '15.03.62', 'Déroulement de la désertion, jour par jour.', [
+
+F('CHRONOLOGIE.TXT', '15.03.62', `# CHRONOLOGIE - AFFAIRE OZETSU #
+
+[An 61, 9e mois]
+  Premiers accès injustifiés aux archives du
+  Bureau, de nuit. Non signalés à l'époque.
+
+[An 62, 1er mois]
+  Un faucon messager non enregistré quitte le
+  quartier du Renseignement.
+
+[An 62, 2e mois]
+  Interception du message n° 1 (dossier 05).
+  Expéditeur non identifié.
+
+[An 62, 3e mois, 10e jour]
+  Le sceau officiel du Bureau est déclaré
+  « égaré ». Il est retrouvé le lendemain.
+  Une copie en a été faite (dossier 03).
+
+[An 62, 3e mois, 13e jour, nuit]
+  Sabotage de la barrière de détection Est.
+  Vol du **REGISTRE DES PATROUILLES**.
+  Deux gardes neutralisés par un paralysant.
+
+[An 62, 3e mois, 14e jour, aube]
+  OZETSU ne se présente pas à l'appel.
+  Son logement est vide. Son bandeau, rayé,
+  est retrouvé cloué sur sa porte.
+
+[An 62, 3e mois, 15e jour]
+  Le sujet est déclaré NUKENIN.
+  Ordre de traque émis (dossier 06).`),
+
+F('RAPPORT_INCIDENT.TXT', '14.03.62', `# RAPPORT D'INCIDENT N° 62-0313 #
+
+LIEU ....... secteur Est, poste de garde 3
+HEURE ...... entre 23:30 et 00:15
+RÉDACTEUR .. [[capitaine ANBU « Corbeau »]]
+
+DÉROULEMENT
+23:41  La barrière de détection signale une
+       coupure de 4 secondes, attribuée à
+       l'orage. Aucune alerte n'est donnée.
+
+23:47  La caméra de sceau n° 4 enregistre une
+       silhouette encapuchonnée (dossier 01).
+
+00:02  Les deux gardes du poste 3 sont retrouvés
+       inconscients. Une aiguille enduite de
+       paralysant est retirée du cou de l'un
+       d'eux.
+
+00:10  L'archiviste de nuit constate la
+       disparition du REGISTRE DES PATROUILLES.
+       Le coffre n'a pas été forcé : il a été
+       ouvert avec [[une copie du sceau officiel]].
+
+CONCLUSION
+L'opération a été préparée de longue date par
+quelqu'un qui connaît parfaitement nos
+protocoles. La coupure de la barrière n'était
+**pas un accident**.`)
+]),
+
+D('03_PREUVES', '16.03.62', 'Pièces à conviction saisies au domicile du sujet.', [
+
+F('INVENTAIRE_SCELLES.TXT', '16.03.62', `# PIÈCES À CONVICTION #
+
+SCELLÉ 01 - Bandeau frontal de Konoha
+  Symbole rayé d'un trait profond.
+  Retrouvé cloué sur la porte du sujet.
+
+SCELLÉ 02 - Aiguille senbon
+  Enduite de paralysant. Même composition que
+  les stocks de [[l'infirmerie du Renseignement]].
+
+SCELLÉ 03 - Moule en cire
+  Empreinte partielle du sceau officiel du
+  Bureau. Caché sous le plancher.
+
+SCELLÉ 04 - Parchemin chiffré, brûlé à 70 %
+  Fragment lisible : « ...LA FEUILLE TOMB... »
+
+SCELLÉ 05 - Feuille d'arbre noircie à l'encre
+  Glissée dans la boîte aux lettres du sujet.
+  Signification : voir NOTE_CRYPTO.TXT
+
+SCELLÉ 06 - Page de journal, à moitié brûlée
+  Voir PAGE_JOURNAL.TXT`),
+
+F('NOTE_CRYPTO.TXT', '17.03.62', `# NOTE DE LA CELLULE DE CRYPTOGRAPHIE #
+
+Objet : messages interceptés (dossier 05)
+
+Les trois messages utilisent un simple
+chiffrement par décalage (+3). Étonnant de la
+part d'un expert : le sujet comptait sur la
+vitesse, pas sur la solidité du code.
+
+Signature récurrente : « O. »
+
+Le réseau destinataire se nomme **KUROHA**,
+« la feuille noire ». Il recrute parmi les
+shinobi déçus de leur propre village.
+
+OBSERVATION IMPORTANTE
+Dans tous ses travaux, OZETSU réutilisait le
+nom de l'opération comme clé de chiffrement.
+Une habitude de méthode... ou d'orgueil.
+
+Piste à tester sur le dossier scellé.`),
+
+F('PAGE_JOURNAL.TXT', '16.03.62', `# SCELLÉ 06 - PAGE DE JOURNAL #
+(papier partiellement brûlé)
+
+« ...ils appellent ça la Volonté du Feu.
+Moi, j'ai lu les archives. J'ai vu ce qu'on a
+{{sacrifié}} pour la garder allumée. Les noms
+effacés. Les {{corps}} qu'on n'a jamais rendus.
+
+Un village qui ment à ses enfants ne mérite
+pas qu'on meure pour lui.
+
+Demain je pars. Je ne suis pas un traître.
+Je suis le seul à {{voir}} ce que vous êtes.
+
+                                      - O. »`)
+]),
+
+D('04_TEMOIGNAGES', '18.03.62', 'Auditions des témoins.', [
+
+F('T01_GARDE_PORTE_EST.TXT', '15.03.62', `# AUDITION - TÉMOIN N° 1 #
+Garde de la Porte Est, poste 3
+
+« Je l'ai vu passer vers 23 heures, comme
+d'habitude. Il faisait souvent des rondes
+tardives pour le Renseignement, personne ne
+s'en étonnait.
+
+Il m'a même salué. Il m'a demandé si ma fille
+allait mieux. Il se souvenait qu'elle était
+malade...
+
+Après, plus rien. Une piqûre dans le cou, et
+le froid. Quand je me suis réveillé, l'alarme
+sonnait. »
+
+NOTE DE L'ENQUÊTEUR
+Témoin sincère. Le sujet a utilisé sa bonne
+réputation pour circuler sans éveiller de
+soupçons.`),
+
+F('T02_COEQUIPIERE.TXT', '16.03.62', `# AUDITION - TÉMOIN N° 2 #
+Ancienne coéquipière (jōnin, nom protégé)
+
+« On a fait l'Académie ensemble. Il était le
+plus doué de nous trois. Et le plus seul.
+
+Ces derniers mois, il parlait souvent d'un
+" village qui ne tient que par ses secrets ".
+Je croyais qu'il était juste fatigué.
+
+Un soir, je l'ai vu sortir du Bureau avec
+[[!un membre du Conseil]]. Ils se sont tus
+quand je suis arrivée.
+
+S'il revient... je ne sais pas si je pourrai
+lever la main sur lui. »
+
+NOTE DE L'ENQUÊTEUR
+Témoignage à recouper. Le passage masqué est
+classé NIVEAU 5.`),
+
+F('T03_MARCHAND_DE_THE.TXT', '18.03.62', `# AUDITION - TÉMOIN N° 3 #
+Marchand de thé, quartier commerçant
+
+« Un bon client. Toujours le même thé noir,
+toujours la table du fond.
+
+Le mois dernier, il venait avec un étranger.
+Une cape grise, un accent du [[Nord]]. Ils
+s'échangeaient des feuilles d'arbre, je vous
+le jure ! Des feuilles peintes en noir.
+J'ai cru à une blague de gamins.
+
+Le dernier soir, il m'a payé une année entière
+de thé d'avance. Il a dit : " Garde-moi la
+table. Je reviendrai peut-être. " »`)
+]),
+
+D('05_INTERCEPTIONS', '17.03.62', 'Messages chiffrés interceptés.', [
+
+{ name: 'MSG_01.ENC', type: 'enc', date: '21.02.62',
+  content: `# INTERCEPTION N° 1 #
+
+VECTEUR ...... faucon messager non enregistré
+LIEU ......... frontière Est, au-dessus de la forêt
+DATE ......... 2e mois de l'An 62
+DESTINATAIRE . inconnu`,
+  plain: `AU RESEAU KUROHA. LES PATROUILLES DE LA PORTE EST CHANGENT A LA TROISIEME HEURE. LE REGISTRE SERA PRET POUR LA NOUVELLE LUNE. NE CONTACTEZ PERSONNE D'AUTRE QUE MOI. - O.`,
+  note: `NOTE : premier lien établi avec le réseau
+KUROHA. La signature « O. » apparaît sur tous
+les messages suivants.` },
+
+{ name: 'MSG_02.ENC', type: 'enc', date: '02.03.62',
+  content: `# INTERCEPTION N° 2 #
+
+VECTEUR ...... faucon messager non enregistré
+LIEU ......... cascade du secteur Est
+DATE ......... 3e mois, 2e jour
+DESTINATAIRE . réseau KUROHA`,
+  plain: `LA BARRIERE DE DETECTION A UN ANGLE MORT PRES DE LA CASCADE, ENTRE LA DEUXIEME ET LA TROISIEME BORNE. J'AI LE MOULE DU SCEAU. IL ME FAUT ENCORE DIX JOURS. SI JE SUIS DECOUVERT, BRULEZ TOUT. - O.`,
+  note: `NOTE : l'angle mort existait bel et bien.
+Il a été corrigé le 16e jour du 3e mois.
+Trois jours trop tard.` },
+
+{ name: 'MSG_03.ENC', type: 'enc', date: '13.03.62',
+  content: `# INTERCEPTION N° 3 #
+
+VECTEUR ...... corbeau dressé
+LIEU ......... vieux pont, sortie Nord
+DATE ......... 3e mois, 13e jour, crépuscule
+DESTINATAIRE . réseau KUROHA`,
+  plain: `CE SOIR. LAISSEZ UNE LANTERNE ALLUMEE SOUS LE VIEUX PONT. LA CLE RESTE LA MEME QUE D'HABITUDE : LE NOM DU RESEAU. QUAND LA BARRIERE TOMBERA, LA FEUILLE TOMBERA AVEC ELLE. - O.`,
+  note: `NOTE : intercepté quelques heures avant le
+sabotage, mais déchiffré trop tard. Aucune
+lanterne n'a été retrouvée sous le pont.` }
+]),
+
+D('06_ORDRES', '15.03.62', 'Avis de recherche et ordre de mission.', [
+
+F('AVIS_DE_RECHERCHE.TXT', '15.03.62', `<span class="inv"> AVIS DE RECHERCHE - BUREAU DU HOKAGE </span>
+<span class="poster"><span class="big">RECHERCHÉ</span>
+- - - - - - - - - - - -
+<span class="big hi">OZETSU</span>
+ancien jōnin de Konoha
+déclaré NUKENIN
+
+CRIMES
+haute trahison
+vol d'archives classées
+sabotage des défenses du village
+agression de deux gardes
+
+RANG DE MENACE : A
+PRIME : 8 000 000 RYŌ
+
+<span class="inv"> À CAPTURER VIVANT </span></span>
+Toute information doit être transmise sans
+délai au quartier général de l'ANBU.
+Ne tentez pas d'intercepter le sujet seul.`, { html: true }),
+
+F('ORDRE_DE_MISSION.TXT', '15.03.62', `# ORDRE DE MISSION - RANG A #
+
+ÉMIS PAR .. Bureau du Hokage
+RÉF. ...... NKN-62-017
+
+OBJET
+Localisation et capture du nukenin OZETSU.
+
+ÉQUIPE ASSIGNÉE
+  [[!unité ANBU « Chouette »]], quatre membres.
+
+INSTRUCTIONS
+  1. Récupérer le REGISTRE DES PATROUILLES
+     intact. Priorité absolue.
+  2. Capturer le sujet **VIVANT**. Lui seul
+     connaît l'étendue du réseau KUROHA.
+  3. Neutraliser tout contact du réseau.
+  4. Ne rien communiquer aux autres unités :
+     une fuite interne n'est pas exclue.
+
+En cas d'échec, le dossier passe sous le
+contrôle direct du Hokage.`)
+]),
+
+D('99_CLASSIFIE', '19.03.62', 'Accès NIVEAU 5 uniquement. Sceau du Bureau du Hokage.', [
+
+F('COMPLICE_INTERNE.TXT', '19.03.62', `# NIVEAU 5 - LE COMPLICE #
+
+Le sujet n'a pas agi seul.
+
+1. Copier le sceau exigeait au moins une heure
+   dans le Bureau. OZETSU n'y était autorisé
+   que dix minutes par jour.
+
+2. La coupure de la barrière Est a été lancée
+   DEPUIS la salle de contrôle, qui était
+   verrouillée cette nuit-là.
+
+3. Trois personnes en avaient la clé :
+     - un membre du Conseil
+     - le chef de la garde de nuit
+     - l'archiviste principal
+
+Nom de code du complice : **« TSUBAKI »**
+Identité : NON CONFIRMÉE.
+
+Ce document ne doit en aucun cas être montré
+aux trois personnes citées ci-dessus.`),
+
+F('OBJECTIF_REEL.TXT', '19.03.62', `# NIVEAU 5 - LE VRAI OBJECTIF #
+
+Le vol du REGISTRE DES PATROUILLES n'était
+qu'une diversion.
+
+La dernière phrase du message n° 3 n'était pas
+une menace en l'air :
+
+  « QUAND LA BARRIÈRE TOMBERA,
+    LA FEUILLE TOMBERA AVEC ELLE. »
+
+Le registre donne les horaires de relève des
+gardes. Ajouté à la carte des angles morts de
+la barrière (message n° 2), il permet de faire
+entrer un groupe entier dans le village en une
+seule nuit.
+
+Le réseau KUROHA ne veut ni or ni pouvoir.
+Il veut prouver que Konoha peut tomber...
+de l'intérieur.
+
+FENÊTRE ESTIMÉE : **PROCHAINE NOUVELLE LUNE**.`),
+
+F('DERNIERE_POSITION.TXT', '22.03.62', `# NIVEAU 5 - DERNIÈRE POSITION CONNUE #
+
+Rapport de l'éclaireur « Hibou », il y a six jours :
+
+  « Je l'ai repéré dans les ruines d'un vieux
+  temple, à trois jours de marche au nord-ouest
+  du village, près de la frontière.
+
+  Il n'était pas seul. Au moins cinq silhouettes,
+  toutes avec une feuille noire brodée sur la cape.
+
+  Il a levé les yeux vers moi. Il savait que
+  j'étais là. Il a souri, il a levé la main
+  gauche, celle à la cicatrice...
+  et il a disparu. »
+
+ORDRE
+Aucune équipe ne doit approcher le temple sans
+l'autorisation directe du Hokage.
+
+                    - FIN DU DOSSIER -`)
+], { locked: true })
+
+]);
+
+const LOCK_TXT = `# DOSSIER SCELLÉ - NIVEAU 5 #
+
+Ce dossier est protégé par un sceau de
+chiffrement du Bureau du Hokage.
+
+Entrez la clé de déchiffrement, puis ENTRÉE.
+ÉCHAP pour annuler.
+`;
+
+/* =====================================================================
+   OUTILS
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const caesar = (s, k) => s.replace(/[A-Z]/g, c => String.fromCharCode((c.charCodeAt(0) - 65 + k) % 26 + 65));
+
+(function link(d) {
+  d.children.forEach(c => {
+    c.parent = d;
+    if (c.type === 'dir') link(c);
+    else c.size = Math.round(((c.content || '').length + (c.plain || '').length * 2 + (c.pre || '').length) * 1.04 + 96);
+  });
+})(FS);
+const ALL_FILES = [];
+(function walk(d) { d.children.forEach(c => c.type === 'dir' ? walk(c) : ALL_FILES.push(c)); })(FS);
+const inClassified = f => { for (let p = f.parent; p; p = p.parent) if (p.locked) return true; return false; };
+
+function markup(src) {
+  let h = esc(src);
+  h = h.replace(/^# (.*?) #$/gm, (m, t) => `<span class="inv"> ${t} </span>`);
+  h = h.replace(/\[\[(!?)(.+?)\]\]/g, (m, l, t) =>
+    `<span class="redact${l ? ' lock' : ''}" data-s="${t}">${'X'.repeat(t.length)}</span>`);
+  h = h.replace(/\{\{(.+?)\}\}/g, (m, t) => `<span class="burn">${'.'.repeat(t.length)}</span>`);
+  h = h.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  return h;
+}
+
+/* =====================================================================
+   SON (Web Audio, rien à télécharger)
+   ===================================================================== */
+let AC = null, noiseBuf = null, soundOn = true, audioUnlocked = false;
+function audio() {
+  if (!audioUnlocked) return null;
+  if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (C) try { AC = new C(); } catch (e) {} }
+  if (AC && AC.state === 'suspended') AC.resume();
+  return AC;
+}
+function tone(freq, dur, o = {}) {
+  if (!soundOn) return; const a = audio(); if (!a || a.state !== 'running') return;
+  const t = a.currentTime + (o.delay || 0), osc = a.createOscillator(), g = a.createGain();
+  osc.type = o.type || 'square'; osc.frequency.setValueAtTime(freq, t);
+  if (o.slide) osc.frequency.exponentialRampToValueAtTime(o.slide, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(o.vol || 0.04, t + 0.006);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc.connect(g).connect(a.destination); osc.start(t); osc.stop(t + dur + 0.03);
+}
+function noise(dur, vol, delay = 0, hp = 1500, lp = 0) {
+  if (!soundOn) return; const a = audio(); if (!a || a.state !== 'running') return;
+  if (!noiseBuf) {
+    noiseBuf = a.createBuffer(1, a.sampleRate * 0.6, a.sampleRate);
+    const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  const s = a.createBufferSource(); s.buffer = noiseBuf;
+  const f = a.createBiquadFilter(); f.type = lp ? 'lowpass' : 'highpass'; f.frequency.value = lp || hp;
+  const g = a.createGain(), t = a.currentTime + delay;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  s.connect(f).connect(g).connect(a.destination); s.start(t, Math.random() * 0.4); s.stop(t + dur + 0.03);
+}
+function hdd() {}
+const sfx = {
+  beep: () => tone(988, 0.14, { vol: 0.035 }),
+  key: () => noise(0.016, 0.03, 0, 2600),
+  click: () => noise(0.025, 0.06, 0, 1100),
+  seek: () => { hdd(380); for (let i = 0; i < 5; i++) noise(0.012, 0.05, i * 0.05 + Math.random() * 0.02, 700); },
+  powerOn: () => { tone(55, 0.7, { type: 'sine', vol: 0.14, slide: 38 }); noise(0.35, 0.06, 0, 0, 900); tone(15600, 1.4, { type: 'sine', vol: 0.004, delay: 0.2 }); },
+  powerOff: () => { tone(240, 0.4, { type: 'sine', vol: 0.06, slide: 40 }); noise(0.2, 0.05, 0, 0, 600); },
+  ok: () => { tone(880, 0.08, { vol: 0.03 }); tone(1320, 0.14, { vol: 0.03, delay: 0.09 }); },
+  error: () => tone(160, 0.3, { type: 'sawtooth', vol: 0.045 }),
+  thud: () => { tone(90, 0.16, { type: 'sine', vol: 0.16, slide: 50 }); noise(0.08, 0.07, 0, 0, 400); },
+  alarm: () => { for (let i = 0; i < 4; i++) tone(i % 2 ? 620 : 880, 0.2, { vol: 0.035, delay: i * 0.22 }); }
+};
+
+/* =====================================================================
+   BRUIT D'ÉCRAN
+   ===================================================================== */
+const screenEl = $('#screen'), tube = $('#tube');
+const STAGE_W = 1024, STAGE_H = 768;
+let scaleK = 1;
+let lastVW = -1, lastVH = -1;
+function fitScreen() {
+  const vw = window.innerWidth || document.documentElement.clientWidth || STAGE_W;
+  const vh = window.innerHeight || document.documentElement.clientHeight || STAGE_H;
+  if (vw === lastVW && vh === lastVH) return;
+  lastVW = vw; lastVH = vh;
+  scaleK = Math.min(vw / STAGE_W, vh / STAGE_H);
+  screenEl.style.setProperty('--k', scaleK.toFixed(4));
+  document.body.classList.toggle('portrait', vh > vw * 1.1 && scaleK < 0.8);
+}
+window.addEventListener('resize', fitScreen);
+window.addEventListener('orientationchange', () => setTimeout(fitScreen, 120));
+document.addEventListener('fullscreenchange', fitScreen);
+fitScreen();
+setInterval(fitScreen, 500);
+const nc = $('#noise'), nctx = nc.getContext('2d'), NW = 220, NH = 150;
+nc.width = NW; nc.height = NH;
+const nimg = nctx.createImageData(NW, NH);
+let lastNoise = 0, fxOn = true;
+function noiseLoop(t) {
+  if (fxOn && screenEl.classList.contains('on') && t - lastNoise > 70) {
+    lastNoise = t; const d = nimg.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const v = Math.random() * 255 | 0;
+      d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = Math.random() < 0.5 ? 0 : 20;
+    }
+    nctx.putImageData(nimg, 0, 0);
+  }
+  requestAnimationFrame(noiseLoop);
+}
+requestAnimationFrame(noiseLoop);
+
+/* =====================================================================
+   ÉTATS & ÉCRANS
+   ===================================================================== */
+const layers = { bios: $('#scr-bios'), load: $('#scr-load'), login: $('#scr-login'), main: $('#scr-main') };
+let state = 'off';            // off | booting | warn | main | lockout | shutting
+let bootTok = 0, warnResolve = null, unlocked = false, attempts = 3;
+function show(name) { for (const k in layers) layers[k].classList.toggle('active', k === name); }
+
+function goFullscreen() {
+  const el = document.documentElement;
+  if (document.fullscreenElement || document.webkitFullscreenElement) return;
+  try {
+    const p = el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : (el.webkitRequestFullscreen && el.webkitRequestFullscreen());
+    if (p && p.catch) p.catch(() => {});
+  } catch (e) {}
+}
+function toggleFullscreen() {
+  if (document.fullscreenElement || document.webkitFullscreenElement) {
+    try { const p = (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+  } else goFullscreen();
+}
+
+function powerOn(byUser = true) {
+  if (state !== 'off') return;
+  state = 'booting'; audio(); sfx.powerOn();
+  screenEl.classList.add('on'); if (byUser) goFullscreen();
+  tube.classList.remove('turning-off'); void tube.offsetWidth; tube.classList.add('turning-on');
+  setTimeout(() => tube.classList.remove('turning-on'), 950);
+  boot();
+}
+
+function shutdown() {
+  if (state === 'off' || state === 'shutting') return;
+  state = 'shutting'; bootTok++; vtok++; stopTyping(); closeHelp();
+  sfx.powerOff();
+  tube.classList.add('turning-off');
+  const ag = $('#afterglow'); ag.classList.remove('show'); void ag.offsetWidth; ag.classList.add('show');
+  setTimeout(() => {
+    screenEl.classList.remove('on'); tube.classList.remove('turning-off');
+    $('#alarm').classList.remove('show'); show(null); nctx.clearRect(0, 0, NW, NH);
+    $('#skip').hidden = true; state = 'off';
+  }, 600);
+  setTimeout(() => ag.classList.remove('show'), 1800);
+}
+
+/* ---------- DÉMARRAGE ---------- */
+const LOGO = {
+  A: ['.###.', '#...#', '#####', '#...#', '#...#'],
+  N: ['#...#', '##..#', '#.#.#', '#..##', '#...#'],
+  B: ['####.', '#...#', '####.', '#...#', '####.'],
+  U: ['#...#', '#...#', '#...#', '#...#', '.###.'],
+  O: ['.###.', '#...#', '#...#', '#...#', '.###.'],
+  S: ['.####', '#....', '.###.', '....#', '####.'],
+  '-': ['...', '...', '###', '...', '...']
+};
+function pixLogo(word) {
+  const rows = ['', '', '', '', ''];
+  [...word].forEach((ch, i) => { LOGO[ch].forEach((r, y) => rows[y] += (i ? '.' : '') + r); });
+  const g = document.createElement('div'); g.className = 'pix';
+  g.style.gridTemplateColumns = `repeat(${rows[0].length}, var(--px))`;
+  rows.forEach(r => [...r].forEach(c => {
+    const i = document.createElement('i');
+    if (c === '#') { i.className = 'on'; i.style.animationDelay = (Math.random() * 0.9).toFixed(2) + 's'; }
+    g.appendChild(i);
+  }));
+  return g;
+}
+
+async function boot() {
+  const my = ++bootTok, alive = () => my === bootTok;
+  $('#skip').hidden = false;
+  const B = layers.bios; show('bios');
+  B.innerHTML = '<div class="bios-logo"><div class="ks">KS</div>KONOHA<br>SYSTEMS</div><div class="bios-foot">SUPPR : configuration &nbsp; F12 : menu de démarrage</div>';
+  const add = (t = '', cls = '') => { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = t || '\u00a0'; B.insertBefore(d, B.querySelector('.bios-foot')); return d; };
+  await sleep(950); if (!alive()) return;
+  add('KONOHA SYSTEMS BIOS v1.04', 'hi');
+  add("(C) An 58 - Département technique de Konoha");
+  add('');
+  await sleep(450); if (!alive()) return;
+  add('Processeur ............ KS-386DX  33 MHz'); sfx.key();
+  await sleep(220); if (!alive()) return;
+  add('Carte vidéo ........... VGA monochrome  1024 x 768'); sfx.key();
+  await sleep(300); if (!alive()) return;
+  const mem = add('Test mémoire .......... 0 Ko');
+  for (let k = 0; k <= 4096; k += 128) {
+    if (!alive()) return;
+    mem.textContent = 'Test mémoire .......... ' + k + ' Ko';
+    if (k % 512 === 0) sfx.key();
+    await sleep(26);
+  }
+  mem.textContent += '  OK'; sfx.beep();
+  await sleep(380); if (!alive()) return;
+  add('');
+  add('Détection des périphériques...');
+  await sleep(520); if (!alive()) return;
+  add('  Lecteur A: .......... disquette 3,5"  1,44 Mo'); sfx.seek();
+  await sleep(420); if (!alive()) return;
+  add('  Lecteur C: .......... volume scellé ARCHIVES-ANBU'); sfx.seek();
+  await sleep(480); if (!alive()) return;
+  add('  Clavier ............. OK'); sfx.key();
+  await sleep(220); if (!alive()) return;
+  add('  Lecteur de chakra ... OK'); sfx.key();
+  await sleep(380); if (!alive()) return;
+  add('');
+  const seal = add('Vérification du sceau de protection ');
+  for (let i = 0; i < 14; i++) { if (!alive()) return; seal.textContent += '.'; sfx.key(); await sleep(70); }
+  seal.textContent += ' OK';
+  await sleep(320); if (!alive()) return;
+  add('');
+  add('Démarrage de ANBU-OS depuis C:\\ ...'); sfx.seek();
+  await sleep(1300); if (!alive()) return;
+
+  /* chargement */
+  const L = layers.load; show('load');
+  L.innerHTML = '';
+  L.appendChild(pixLogo('ANBU-OS'));
+  L.insertAdjacentHTML('beforeend', '<div class="lsub">SYSTÈME D\'ARCHIVES SÉCURISÉ · VERSION 2.1</div><div class="lbar"><i></i></div><div class="lmsg"></div>');
+  const bar = L.querySelector('.lbar i'), msg = L.querySelector('.lmsg');
+  const steps = ['Chargement du noyau...', 'Montage du volume ARCHIVES-ANBU...', 'Chargement des modules de chiffrement...',
+    'Lecture de la table des dossiers...', 'Application du sceau de confidentialité...', 'Synchronisation avec le Bureau du Hokage...', 'Prêt.'];
+  await sleep(900); if (!alive()) return;
+  let p = 0;
+  while (p < 100) {
+    if (!alive()) return;
+    p = Math.min(100, p + Math.random() * 4.2 + 0.6);
+    bar.style.width = p.toFixed(1) + '%';
+    msg.textContent = steps[Math.min(steps.length - 1, Math.floor(p / 100 * (steps.length - 1)))] + '  ' + Math.floor(p) + ' %';
+    if (Math.random() < 0.35) sfx.seek();
+    await sleep(60 + Math.random() * 140 + (Math.random() < 0.06 ? 550 : 0));
+  }
+  msg.textContent = 'Prêt.  100 %'; sfx.beep();
+  await sleep(700); if (!alive()) return;
+
+  /* identification */
+  const G = layers.login; show('login');
+  G.innerHTML = '<div class="box2"><span class="inv title"> ANBU-OS 2.1 - IDENTIFICATION REQUISE </span><div id="lg"></div></div>';
+  const lg = $('#lg', G);
+  const line = (t = '') => { const d = document.createElement('div'); d.textContent = t || '\u00a0'; lg.appendChild(d); return d; };
+  const typeOn = async (el, t, sp = 70) => { for (const c of t) { if (!alive()) return; el.textContent += c; sfx.key(); await sleep(sp + Math.random() * 60); } };
+  line('TERMINAL ........... T-07, quartier du Renseignement');
+  await sleep(500); if (!alive()) return;
+  await typeOn(line('ID AGENT ........... '), 'ANBU-03 « LOUP »'); if (!alive()) return;
+  await sleep(250);
+  await typeOn(line("CODE D'ACCÈS ....... "), '********', 95); if (!alive()) return;
+  await sleep(300);
+  const ck = line('EMPREINTE DE CHAKRA  ');
+  for (let i = 0; i < 10; i++) { if (!alive()) return; ck.textContent += '.'; await sleep(110); }
+  ck.textContent += ' CONFORME'; sfx.ok();
+  await sleep(450); if (!alive()) return;
+  line('');
+  lg.insertAdjacentHTML('beforeend', '<div><span class="inv"> ACCÈS AUTORISÉ - NIVEAU 4 (ANBU) </span></div>');
+  await sleep(1300); if (!alive()) return;
+
+  /* avertissement */
+  G.innerHTML = `<div class="box2" style="text-align:center"><span class="inv big"> AVERTISSEMENT </span>
+
+Vous allez consulter le dossier d'un NUKENIN
+classé SECRET par le Bureau du Hokage.
+
+Toute divulgation hors de l'ANBU sera
+considérée comme un acte de haute trahison.
+
+<span class="dim blink">[ ENTRÉE ou clic pour continuer ]</span></div>`;
+  sfx.beep();
+  state = 'warn';
+  await new Promise(r => { warnResolve = r; });
+  if (!alive()) return;
+  enterMain();
+}
+
+function enterMain() {
+  bootTok++; warnResolve = null;
+  state = 'main'; $('#skip').hidden = true; show('main');
+  path = [FS]; sel = 0;
+  renderList(); updateFkeys(); sfx.beep();
+  const i = FS.children.findIndex(c => c.name === 'LISEZ-MOI.TXT');
+  sel = i < 0 ? 0 : i; updateSel(); openFile(FS.children[sel]);
+}
+
+/* =====================================================================
+   EXPLORATEUR
+   ===================================================================== */
+const listEl = $('#list'), viewer = $('#viewer'), vbox = $('#vbox');
+let path = [FS], sel = 0, current = null, vtok = 0, ff = false, autoScroll = true;
+const cwd = () => path[path.length - 1];
+const entries = () => (path.length > 1 ? [{ name: '..', type: 'up' }] : []).concat(cwd().children);
+const isDir = e => e.type === 'dir' || e.type === 'up';
+const fmtNum = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+function sizeLabel(e) {
+  if (e.type === 'up') return '<PARENT>';
+  if (e.type === 'dir') return e.locked && !unlocked ? '<SCELLÉ>' : '<REP>';
+  return fmtNum(e.size);
+}
+const pathStr = () => 'C:\\ARCHIVES\\NUKENIN\\' + path.map(p => p.name).join('\\') + '>';
+
+function renderList() {
+  const es = entries();
+  listEl.innerHTML = '';
+  es.forEach((e, i) => {
+    const r = document.createElement('div');
+    r.className = 'row' + (isDir(e) ? ' dir' : '');
+    r.innerHTML = `<span class="m">${e.read ? '*' : ''}</span><span class="n"></span><span class="s"></span><span class="d">${e.date || ''}</span>`;
+    r.querySelector('.n').textContent = e.name;
+    r.querySelector('.s').textContent = sizeLabel(e);
+    r.addEventListener('click', () => { if (state !== 'main') return; sel = i; updateSel(); activate(); });
+    listEl.appendChild(r);
+  });
+  $('#ptl').textContent = ' ' + cwd().name + ' ';
+  $('#path').textContent = pathStr();
+  if (sel >= es.length) sel = es.length - 1;
+  updateSel(false);
+}
+function ensureVisible(el, box) {
+  const t = el.offsetTop, b = t + el.offsetHeight;
+  if (t < box.scrollTop) box.scrollTop = t;
+  else if (b > box.scrollTop + box.clientHeight) box.scrollTop = b - box.clientHeight;
+}
+function updateSel(scroll = true) {
+  [...listEl.children].forEach((r, i) => r.classList.toggle('sel', i === sel));
+  const r = listEl.children[sel];
+  if (r && scroll) ensureVisible(r, listEl);
+  updateStatus();
+}
+function updateStatus(msg) {
+  const e = entries()[sel];
+  let l = '';
+  if (msg) l = msg;
+  else if (!e) l = '';
+  else if (e.type === 'up') l = 'Remonter au dossier parent';
+  else if (e.type === 'dir') l = `${e.name}   ${e.locked && !unlocked ? 'SCELLÉ - NIVEAU 5' : e.children.length + ' fichier(s)'}`;
+  else l = `${e.name}   ${fmtNum(e.size)} octets   ${e.date}`;
+  $('#stl').textContent = l;
+  const read = ALL_FILES.filter(f => f.read).length;
+  $('#str').textContent = `NIV.${unlocked ? 5 : 4}  ·  LUS ${read}/${ALL_FILES.length}`;
+}
+function updateFkeys() {
+  $('#fkfx').classList.toggle('off', !fxOn);
+  $('#fksnd').classList.toggle('off', !soundOn);
+}
+function move(d) {
+  const n = entries().length; if (!n) return;
+  sel = (sel + d + n) % n; updateSel(); sfx.key();
+}
+function activate() {
+  const e = entries()[sel]; if (!e) return;
+  sfx.click();
+  if (e.type === 'up') return goUp();
+  if (e.type === 'dir') return (e.locked && !unlocked) ? showLock(e) : enterDir(e);
+  openFile(e);
+}
+function enterDir(d) {
+  path.push(d); sel = entries().length > 1 ? 1 : 0;
+  renderList(); sfx.seek(); showDirInfo(d);
+}
+function goUp() {
+  if (path.length < 2) return;
+  const prev = path.pop(); sel = Math.max(0, entries().indexOf(prev));
+  renderList(); sfx.seek(); showDirInfo(cwd());
+}
+
+/* ---------- LECTEUR ---------- */
+let typer = null;
+function stopTyping() { if (typer) { const t = typer; typer = null; t.cancel(); } }
+function clearStamp() { vbox.querySelectorAll('.stamp').forEach(s => s.remove()); }
+function resetViewer(title) {
+  stopTyping(); clearStamp(); ff = false; autoScroll = true;
+  $('#vtl').textContent = ' ' + title + ' ';
+  viewer.innerHTML = ''; viewer.scrollTop = 0;
+}
+function scrollViewer() {
+  if (!autoScroll) return;
+  viewer.scrollTop = viewer.scrollHeight;
+}
+function followCursor(cur) {
+  if (!autoScroll) return;
+  const vr = viewer.getBoundingClientRect(), cr = cur.getBoundingClientRect();
+  if (cr.bottom > vr.bottom - 6 * scaleK) viewer.scrollTop += (cr.bottom - vr.bottom) / scaleK + 6 + cr.height / scaleK;
+}
+viewer.addEventListener('wheel', () => { autoScroll = false; }, { passive: true });
+viewer.addEventListener('touchmove', () => { autoScroll = false; }, { passive: true });
+
+/* machine à écrire : tape le HTML caractère par caractère */
+function typeInto(el, html, opt = {}) {
+  stopTyping();
+  viewer.querySelectorAll('.cursor').forEach(c => c.remove());
+  el.innerHTML = html;
+  const nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let n; while ((n = w.nextNode())) { if (n.nodeValue.length) { nodes.push([n, n.nodeValue]); n.nodeValue = ''; } }
+  const cur = document.createElement('span'); cur.className = 'cursor';
+  el.appendChild(cur);
+  const total = nodes.reduce((a, x) => a + x[1].length, 0);
+  const cpf = opt.cpf || Math.max(2, Math.min(9, Math.ceil(total / 230)));
+  let i = 0, j = 0, fr = 0, raf = 0;
+  const t = {
+    cancel() { cancelAnimationFrame(raf); },
+    finish() {
+      cancelAnimationFrame(raf);
+      for (let k = i; k < nodes.length; k++) nodes[k][0].nodeValue = nodes[k][1];
+      i = nodes.length; el.appendChild(cur); typer = null;
+      if (opt.done) opt.done();
+    }
+  };
+  const step = () => {
+    let b = cpf;
+    while (b > 0 && i < nodes.length) {
+      const [nd, full] = nodes[i], take = Math.min(b, full.length - j);
+      nd.nodeValue += full.substr(j, take); j += take; b -= take;
+      if (j >= full.length) { i++; j = 0; }
+    }
+    if (i < nodes.length) {
+      const nd = nodes[i][0];
+      if (cur.previousSibling !== nd) nd.parentNode.insertBefore(cur, nd.nextSibling);
+    }
+    if (++fr % 3 === 0 && Math.random() < 0.7) sfx.key();
+    followCursor(cur);
+    if (i < nodes.length) raf = requestAnimationFrame(step); else t.finish();
+  };
+  typer = t;
+  raf = requestAnimationFrame(step);
+}
+const typeAsync = (el, html, opt = {}) => new Promise(res => typeInto(el, html, { ...opt, done: res }));
+function part() { const d = document.createElement('div'); viewer.appendChild(d); return d; }
+
+function stampFor(f, tok) {
+  if (tok !== vtok || f.stamp === null) return;
+  const s = document.createElement('div'); s.className = 'stamp';
+  s.textContent = f.stamp || (inClassified(f) ? 'ULTRA-SECRET' : 'SECRET');
+  vbox.appendChild(s); sfx.thud();
+}
+
+function markRead(f) {
+  if (f.read) return; f.read = true;
+  const r = listEl.children[sel]; if (r) r.querySelector('.m').textContent = '*';
+}
+
+function openFile(f) {
+  const tok = ++vtok; current = f;
+  resetViewer('LECTEUR - ' + f.name);
+  markRead(f); updateStatus();
+  if (f.type === 'img') return showImage(f, tok);
+  if (f.type === 'enc') return showEnc(f, tok);
+  typeInto(viewer, f.html ? f.content : markup(f.content), { done: () => stampFor(f, tok) });
+}
+
+function showDirInfo(d) {
+  const tok = ++vtok; current = d;
+  resetViewer('LECTEUR');
+  const n = d.children.length;
+  typeInto(viewer, markup(`# DOSSIER : ${d.name} #
+
+Contenu ......... ${n} élément(s)
+Classification .. ${d.locked ? 'NIVEAU 5 - ULTRA-SECRET' : 'SECRET'}
+
+${d.desc || ''}
+
+Sélectionnez un fichier, puis ENTRÉE.`), { cpf: 6 });
+}
+
+async function showEnc(f, tok) {
+  const cipher = caesar(f.plain, 3);
+  await typeAsync(part(), markup(f.content) + `
+
+<span class="dim">--- TEXTE INTERCEPTÉ (CHIFFRÉ) ---</span>
+${esc(cipher)}
+`);
+  if (tok !== vtok) return;
+  const p2 = part();
+  p2.innerHTML = '<span class="dim">&gt; Décodeur ANBU : analyse de fréquence </span><span class="mbar"><i></i></span>';
+  const bar = p2.querySelector('.mbar i');
+  for (let k = 0; k <= 100; k += 4) {
+    if (tok !== vtok) return;
+    bar.style.width = (ff ? 100 : k) + '%';
+    if (ff) break;
+    if (k % 12 === 0) sfx.seek();
+    scrollViewer(); await sleep(45);
+  }
+  p2.insertAdjacentHTML('beforeend', '\n<span class="dim">&gt; Décalage détecté : +3. Déchiffrement...</span>\n\n<span class="dim">--- TEXTE DÉCHIFFRÉ ---</span>\n');
+  const out = document.createElement('span'); out.className = 'hi'; p2.appendChild(out);
+  const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=?';
+  const text = f.plain, Lt = text.length, per = Math.max(1, Lt / 45);
+  let locked = 0;
+  while (locked < Lt) {
+    if (tok !== vtok) return;
+    if (ff) break;
+    locked = Math.min(Lt, locked + per);
+    const fl = Math.floor(locked);
+    let s = text.slice(0, fl);
+    for (let k = fl; k < Math.min(Lt, fl + 22); k++) { const c = text[k]; s += c === ' ' ? ' ' : A[Math.random() * A.length | 0]; }
+    out.textContent = s;
+    if (Math.random() < 0.6) sfx.key();
+    scrollViewer(); await sleep(28);
+  }
+  out.textContent = text; sfx.ok();
+  if (f.note) { await typeAsync(part(), '\n\n' + markup(f.note)); if (tok !== vtok) return; }
+  scrollViewer();
+  stampFor(f, tok);
+}
+
+async function showImage(f, tok) {
+  await typeAsync(part(), markup(f.pre));
+  if (tok !== vtok) return;
+  const wrap = document.createElement('div'); wrap.className = 'photo-wrap';
+  wrap.innerHTML = '<canvas class="photo" width="160" height="120"></canvas><span class="ptag tl">CAM-04 · PORTE EST</span><span class="ptag tr"><i class="rec"></i>REC</span><span class="ptag bl">13.03.62 23:47:12</span>';
+  const cv = wrap.querySelector('canvas'); drawPhoto(cv);
+  if (ff) cv.classList.add('now');
+  viewer.appendChild(wrap); sfx.seek();
+  for (let k = 0; k < 22 && !ff; k++) { if (tok !== vtok) return; if (k % 3 === 0) sfx.key(); scrollViewer(); await sleep(100); }
+  cv.classList.add('now');
+  if (tok !== vtok) return;
+  await typeAsync(part(), '\n' + markup(f.content));
+  stampFor(f, tok);
+}
+
+/* photo de surveillance : dessinée puis tramée en 1 bit */
+function drawPhoto(cv) {
+  const W = 160, H = 120, c = cv.getContext('2d');
+  /* lanterne derrière le sujet : silhouette à contre-jour */
+  let g = c.createRadialGradient(100, 24, 0, 100, 24, 110);
+  g.addColorStop(0, '#ffffff'); g.addColorStop(0.16, '#d2d2d2'); g.addColorStop(0.48, '#5c5c5c'); g.addColorStop(1, '#0e0e0e');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#0f0f0f'; c.fillRect(0, 0, 20, 100); c.fillRect(144, 0, 16, 100); c.fillRect(0, 0, W, 6);
+  c.fillStyle = '#262626'; c.fillRect(20, 6, 4, 94); c.fillRect(140, 6, 4, 94);
+  c.strokeStyle = '#2a2a2a'; c.lineWidth = 1;
+  [32, 46, 60, 120, 132].forEach(x => { c.beginPath(); c.moveTo(x + .5, 6); c.lineTo(x + .5, 100); c.stroke(); });
+  c.fillStyle = '#fff'; c.fillRect(96, 8, 8, 9); c.fillStyle = '#111'; c.fillRect(99, 6, 2, 2); c.fillRect(96, 12, 8, 1);
+  const gg = c.createLinearGradient(0, 98, 0, 120); gg.addColorStop(0, '#707070'); gg.addColorStop(1, '#141414');
+  c.fillStyle = gg; c.fillRect(0, 98, W, 22);
+  c.fillStyle = 'rgba(0,0,0,.8)'; c.beginPath(); c.ellipse(100, 117, 30, 4, 0, 0, 7); c.fill();
+  c.fillStyle = '#050505';
+  c.beginPath(); c.moveTo(66, 120); c.bezierCurveTo(68, 100, 76, 85, 91, 79); c.lineTo(109, 79);
+  c.bezierCurveTo(124, 85, 132, 100, 134, 120); c.closePath(); c.fill();
+  c.beginPath(); c.moveTo(85, 83); c.bezierCurveTo(79, 63, 85, 40, 100, 34);
+  c.bezierCurveTo(115, 40, 121, 63, 115, 83); c.closePath(); c.fill();
+  c.fillStyle = '#121212'; c.beginPath(); c.ellipse(100, 60, 8, 11, 0, 0, 7); c.fill();
+  c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1;
+  c.beginPath(); c.moveTo(85, 80); c.bezierCurveTo(79, 62, 85, 40, 100, 34); c.bezierCurveTo(115, 40, 121, 62, 115, 80); c.stroke();
+  c.fillStyle = '#e6e6e6'; c.fillRect(95, 59, 2, 1); c.fillRect(103, 59, 2, 1);
+  const id = c.getImageData(0, 0, W, H), d = id.data;
+  const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = (y * W + x) * 4;
+    let v = d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11 + (Math.random() - 0.5) * 30;
+    if (y % 9 === 4) v += 22;
+    const th = (bayer[(y % 4) * 4 + (x % 4)] + 0.5) * 16;
+    const o = v > th ? 236 : 10; d[i] = d[i + 1] = d[i + 2] = o; d[i + 3] = 255;
+  }
+  c.putImageData(id, 0, 0);
+  c.drawImage(cv, 0, 70, W, 4, 4, 70, W, 4);
+  c.drawImage(cv, 0, 104, W, 2, -3, 104, W, 2);
+}
+
+/* ---------- PASSAGES MASQUÉS ---------- */
+viewer.addEventListener('click', e => {
+  if (state !== 'main') return;
+  if (typer) { typer.finish(); return; }
+  const r = e.target.closest('.redact');
+  if (!r) { ff = true; return; }
+  if (r.classList.contains('open') || r.classList.contains('scr') || r.classList.contains('denied')) return;
+  if (r.classList.contains('lock') && !unlocked) return denyRedact(r);
+  decrypt(r);
+});
+function decrypt(r) {
+  const s = r.dataset.s, A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+=?0123456789';
+  r.classList.add('scr'); let f = 0;
+  const iv = setInterval(() => {
+    f++;
+    const k = Math.floor(f / 14 * s.length);
+    r.textContent = s.slice(0, k) + [...s.slice(k)].map(c => c === ' ' ? ' ' : A[Math.random() * A.length | 0]).join('');
+    if (f % 2) sfx.key();
+    if (f >= 14) { clearInterval(iv); r.textContent = s; r.classList.remove('scr'); r.classList.add('open'); sfx.ok(); }
+  }, 40);
+}
+function denyRedact(r) {
+  const keep = r.textContent, s = r.dataset.s.length;
+  let t = ' NIVEAU 5 REQUIS '; t = t.length > s ? t.slice(0, Math.max(s, 6)) : t + ' '.repeat(s - t.length);
+  r.textContent = t; r.classList.add('denied'); sfx.error();
+  updateStatus('Accès refusé : ce passage est classé NIVEAU 5.');
+  setTimeout(() => { r.textContent = keep; r.classList.remove('denied'); updateStatus(); }, 1100);
+}
+
+/* ---------- DOSSIER SCELLÉ ---------- */
+function showLock(d) {
+  const tok = ++vtok; current = d;
+  resetViewer('LECTEUR - ' + d.name + ' [SCELLÉ]');
+  sfx.beep();
+  typeInto(viewer, markup(LOCK_TXT), { cpf: 4, done: () => { if (tok === vtok) promptPw(d, tok); } });
+}
+function promptPw(d, tok) {
+  const line = document.createElement('div'); line.className = 'pwline';
+  line.innerHTML = '<span>CLÉ &gt;</span><input id="pw" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" aria-label="Clé de déchiffrement"><span class="cursor"></span>';
+  const info = document.createElement('div'); info.className = 'dim';
+  info.textContent = `Tentatives restantes : ${attempts}`;
+  viewer.querySelectorAll('.cursor').forEach(c => c.remove());
+  viewer.append(line, info);
+  const inp = line.querySelector('input');
+  const fit = () => { inp.style.width = Math.max(1, inp.value.length) + 'ch'; };
+  inp.addEventListener('input', () => { fit(); sfx.key(); });
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); check(); }
+  });
+  line.addEventListener('click', ev => { ev.stopPropagation(); inp.focus(); });
+  setTimeout(() => inp.focus({ preventScroll: true }), 30);
+
+  async function check() {
+    const v = inp.value.trim().toUpperCase();
+    if (!v) return;
+    inp.disabled = true;
+    if (v === CLE_DOSSIER_SCELLE) {
+      unlocked = true; sfx.ok();
+      await typeAsync(part(), `
+&gt; Vérification de la clé ........ VALIDE
+&gt; Rupture du sceau du Bureau ..... OK
+
+<span class="inv"> ACCÈS NIVEAU 5 ACCORDÉ </span>
+`, { cpf: 3 });
+      if (tok !== vtok) return;
+      sfx.ok(); await sleep(900);
+      if (tok !== vtok || state !== 'main') return;
+      renderList(); enterDir(d);
+      return;
+    }
+    attempts--; sfx.error();
+    line.classList.remove('shake'); void line.offsetWidth; line.classList.add('shake');
+    if (attempts <= 0) { attempts = 3; intrusion(d); return; }
+    info.textContent = `CLÉ INVALIDE. Tentatives restantes : ${attempts}`;
+    if (attempts === 1) info.textContent += '\nIndice : la cellule de cryptographie a laissé une note dans 03_PREUVES.';
+    inp.disabled = false; inp.value = ''; fit(); inp.focus({ preventScroll: true });
+  }
+}
+async function intrusion(d) {
+  state = 'lockout'; vtok++; stopTyping();
+  const a = $('#alarm'), cd = $('.cd', a);
+  a.classList.add('show');
+  for (let s = 10; s > 0; s--) {
+    if (state !== 'lockout') return;
+    cd.textContent = s; if (s % 2 === 0) sfx.alarm();
+    await sleep(1000);
+  }
+  if (state !== 'lockout') return;
+  a.classList.remove('show'); state = 'main';
+  resetViewer('LECTEUR');
+  typeInto(viewer, markup(`# TERMINAL DÉVERROUILLÉ #
+
+Incident n° 62-0${300 + Math.floor(Math.random() * 600)} enregistré.
+Votre identifiant a été transmis au commandant
+de l'ANBU.
+
+Le dossier ${d.name} reste scellé.`), { cpf: 4 });
+}
+
+/* ---------- AIDE ---------- */
+const help = $('#help');
+const helpOpen = () => help.classList.contains('show');
+function openHelp() { help.classList.add('show'); sfx.beep(); }
+function closeHelp() { help.classList.remove('show'); }
+help.addEventListener('click', e => { e.stopPropagation(); closeHelp(); });
+
+/* ---------- TOUCHES DE FONCTION ---------- */
+function fkey(k) {
+  if (k === 'F1') return openHelp();
+  if (k === 'F2') { fxOn = !fxOn; screenEl.classList.toggle('fx-off', !fxOn); if (!fxOn) nctx.clearRect(0, 0, NW, NH); updateFkeys(); return sfx.click(); }
+  if (k === 'F3') return activate();
+  if (k === 'F8') { soundOn = !soundOn; updateFkeys(); if (soundOn) sfx.beep(); return; }
+  if (k === 'F9') return toggleFullscreen();
+  if (k === 'F10') return shutdown();
+  if (k === 'Backspace') return goUp();
+}
+$('#fkeys').addEventListener('click', e => {
+  const b = e.target.closest('.fk'); if (!b) return; b.blur(); if (state !== 'main') return;
+  if (helpOpen()) closeHelp();
+  fkey(b.dataset.k);
+});
+
+/* =====================================================================
+   ÉVÉNEMENTS
+   ===================================================================== */
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key;
+  if (state === 'off') {
+    if (['Shift', 'Control', 'Alt', 'Meta', 'Tab', 'CapsLock'].includes(k)) return;
+    e.preventDefault(); powerOn(); return;
+  }
+  if (state === 'booting') {
+    if (k === 'Escape' || k === ' ') { e.preventDefault(); enterMain(); }
+    else if (k === 'F10') { e.preventDefault(); shutdown(); }
+    return;
+  }
+  if (state === 'warn') {
+    if (k === 'Enter' || k === ' ' || k === 'Escape') { e.preventDefault(); const r = warnResolve; warnResolve = null; if (r) r(); }
+    return;
+  }
+  if (state !== 'main') { if (/^F\d+$/.test(k) || k === ' ') e.preventDefault(); return; }
+
+  if (helpOpen()) { e.preventDefault(); closeHelp(); return; }
+
+  if (e.target && e.target.id === 'pw') {
+    if (k === 'Escape') { e.preventDefault(); e.target.blur(); showDirInfo(cwd()); }
+    else if (['F1', 'F2', 'F8', 'F9', 'F10'].includes(k)) { e.preventDefault(); fkey(k); }
+    return;
+  }
+
+  switch (k) {
+    case 'ArrowDown': move(1); break;
+    case 'ArrowUp': move(-1); break;
+    case 'Home': sel = 0; updateSel(); break;
+    case 'End': sel = entries().length - 1; updateSel(); break;
+    case 'PageDown': autoScroll = false; viewer.scrollTop += viewer.clientHeight * 0.85; break;
+    case 'PageUp': autoScroll = false; viewer.scrollTop -= viewer.clientHeight * 0.85; break;
+    case 'Enter': {
+      const e2 = entries()[sel];
+      if (typer && e2 === current) typer.finish();
+      else activate();
+      break;
+    }
+    case ' ': case 'Escape':
+      if (typer) typer.finish(); else ff = true;
+      break;
+    case 'Backspace': goUp(); break;
+    case 'ArrowLeft': goUp(); break;
+    case 'ArrowRight': { const e2 = entries()[sel]; if (e2 && e2.type === 'dir') activate(); break; }
+    case 'F1': case 'F2': case 'F3': case 'F8': case 'F9': case 'F10': fkey(k); break;
+    case '?': openHelp(); break;
+    default: return;
+  }
+  e.preventDefault();
+});
+
+$('#offHint').addEventListener('click', () => powerOn(true));
+screenEl.addEventListener('click', () => { if (state === 'off') powerOn(); });
+$('#skip').addEventListener('click', e => { e.stopPropagation(); if (state === 'booting' || state === 'warn') enterMain(); });
+layers.login.addEventListener('click', () => { if (state === 'warn') { const r = warnResolve; warnResolve = null; if (r) r(); } });
+
+function tick() {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  $('#clock').textContent = `${p(d.getDate())}.${p(d.getMonth() + 1)}  ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+tick(); setInterval(tick, 1000);
+
+/* Le PC s'allume tout seul à l'ouverture de la page.
+   Les navigateurs bloquent le son et le plein écran tant qu'on n'a pas
+   cliqué ou appuyé sur une touche : on les active au premier geste. */
+function firstGesture(e) {
+  if (e.type === 'keydown' && (e.key === 'Escape' || ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key))) return;
+  window.removeEventListener('pointerdown', firstGesture, true);
+  window.removeEventListener('keydown', firstGesture, true);
+  audioUnlocked = true; audio(); goFullscreen();
+}
+window.addEventListener('pointerdown', firstGesture, true);
+window.addEventListener('keydown', firstGesture, true);
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve())
+  .then(() => setTimeout(() => powerOn(false), 250));
+
+})();
+</script>
+</body>
+</html>
