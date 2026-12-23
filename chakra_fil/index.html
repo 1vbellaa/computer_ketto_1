@@ -19,7 +19,8 @@ html,body{height:100%;margin:0;background:transparent}
 body{overflow:hidden;color:var(--encre);font:16px/1.55 var(--rapport)}
 h1,h2,p,ol,dl,dd,figure{margin:0;padding:0}h1,h2,dt{font-weight:400}ol{list-style:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;padding:0;background:none}
-:focus-visible{outline:2px solid var(--sang);outline-offset:4px}
+:focus{outline:none}:focus-visible{outline:2px solid var(--sang);outline-offset:4px}
+button:focus:not(:focus-visible){outline:none}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -31,36 +32,42 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;padding:0;background:n
 /* La chemise, ses feuillets et la lampe */
 .scene{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .livre{position:relative;width:34em;height:45.4em;flex:none}
-.face{position:absolute;inset:0}
+.face{position:absolute;top:0;right:0;bottom:0;left:0}
 .carton{background:var(--img-carton) 0 0/100% 100%}
-.page{position:absolute;inset:1.1em 1em 1.1em .5em;padding:3em 3em 2.4em 3.4em;background-size:100% 100%;box-shadow:0 .25em .9em #0006}
-.verso .page{inset:1.1em .5em 1.1em 1em}
+.page{position:absolute;top:1.1em;right:1em;bottom:1.1em;left:.5em;padding:3em 3em 2.4em 3.4em;background-size:100% 100%;box-shadow:0 .25em .9em #0006}
+.verso .page{top:1.1em;right:.5em;bottom:1.1em;left:1em}
 .p1{background-image:var(--img-papier1)}.p2{background-image:var(--img-papier2)}.p3{background-image:var(--img-papier3)}
-.lueur{position:absolute;inset:.2em;pointer-events:none;background:radial-gradient(circle 44em at var(--x,50%) var(--y,40%),#ffd9a01c,#0000 34%,#08070c42 66%,#08070c80)}
+.lueur{position:absolute;top:.2em;right:.2em;bottom:.2em;left:.2em;pointer-events:none;background:radial-gradient(circle 44em at var(--x,50%) var(--y,40%),#ffd9a01c,#0000 34%,#08070c42 66%,#08070c80)}
 .commandes{display:flex;gap:6px;min-height:52px;transition:opacity .5s}
 .commandes button,.retourner{width:150px;height:46px;padding-bottom:3px;background:var(--img-touche) center/100% 100% no-repeat;color:var(--craie);font:19px/1 var(--main);transition:transform .15s}
+.commandes button{color:var(--encre);background:var(--img-carte) 50% 46%/150% 520%;-webkit-clip-path:polygon(0 12%,4% 3%,30% 6%,62% 0,97% 5%,100% 30%,98% 66%,100% 92%,72% 97%,41% 93%,9% 100%,1% 88%,2% 50%);clip-path:polygon(0 12%,4% 3%,30% 6%,62% 0,97% 5%,100% 30%,98% 66%,100% 92%,72% 97%,41% 93%,9% 100%,1% 88%,2% 50%)}
 .commandes button:hover,.retourner:hover{transform:scale(1.05)}
+.commandes button:focus-visible{outline:none;text-decoration:underline}
 .commandes button:disabled{opacity:.35;cursor:default;transform:none}
 .close .commandes{opacity:0;pointer-events:none}
 
-@media (min-width:900px) and (min-aspect-ratio:11/10){
+@media (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){
   .scene{perspective:2600px}
-  .livre{font-size:min(calc(100vw / 72),calc((100vh - 76px) / 46.4));transform-style:preserve-3d;transform:translateX(17em);transition:transform 1s cubic-bezier(.5,0,.2,1)}
+  .scene{font-size:min(calc(100vw / 72),calc((100vh - 14px) / 49.4));gap:.5em}   /* tout suit la taille de la fenêtre */
+  .commandes{min-height:2.9em;gap:.35em}.commandes button{width:7.4em;height:2.5em;font-size:1.13em}
+  .retourner{width:8em;height:2.5em;margin-left:-4em;font-size:1.13em}
+  .livre{transform-style:preserve-3d;transform:translateX(17em);transition:transform 1s cubic-bezier(.5,0,.2,1)}
   .close .livre{transform:none}
-  .feuillet{pointer-events:none;position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,.05,.25,1)}
-  .face:not([inert]){pointer-events:auto}
+  .feuillet{pointer-events:none;position:absolute;top:0;right:0;bottom:0;left:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,.05,.25,1)}
+  .face{pointer-events:auto;transition:visibility 0s .38s}.face[inert]{pointer-events:none}
+  .tourne .recto,.feuillet:not(.tourne) .verso{visibility:hidden}   /* chaque page se cache à mi-course */
   .face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
   .feuillet .verso{transform:rotateY(180deg)}
-  .livre{pointer-events:none}.commandes{z-index:3}.socle{transform:translateZ(.5px)}.socle>.carton{position:absolute;inset:0;transform:scaleX(-1)}
+  .livre{pointer-events:none}.commandes{z-index:3}.socle{transform:translateZ(.5px)}.socle>.carton{position:absolute;top:0;right:0;bottom:0;left:0;transform:scaleX(-1)}
   .lueur{left:-33.8em;transform:translateZ(14px)}
   .close .lueur{left:.2em}
 }
-@media not all and (min-width:900px) and (min-aspect-ratio:11/10){
+@media not all and (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){
   .scene{justify-content:flex-start;overflow-y:auto;padding:10px 10px 0}
   .livre{width:100%;max-width:36em;height:auto;margin:auto 0 0}
-  .face{display:none;position:relative;inset:auto}
+  .face{display:none;position:relative;top:auto;right:auto;bottom:auto;left:auto}
   .face.vue{display:block}
-  .page,.verso .page{position:relative;inset:auto;margin:0;padding:2.6em 1.7em 2.2em;min-height:min(133vw,48em)}
+  .page,.verso .page{position:relative;top:auto;right:auto;bottom:auto;left:auto;margin:0;padding:2.6em 1.7em 2.2em;min-height:min(133vw,48em)}
   .page{box-shadow:none}.lueur{display:none}
   .face.carton,.socle>.carton{background:none}
   .commandes{position:sticky;bottom:0;flex:none;margin-bottom:auto;padding:4px 0;z-index:4}
@@ -71,50 +78,54 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;padding:0;background:n
 <style>
 /* Couverture */
 .couverture{background:var(--img-couverture) 0 0/100% 100%}
-@media not all and (min-width:900px) and (min-aspect-ratio:11/10){.couverture{font-size:min(16px,calc((100vw - 20px) / 34));height:45.4em}}
-#ouvrir{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+@media not all and (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){.couverture{font-size:min(16px,calc((100vw - 20px) / 34),calc((100vh - 84px) / 45.4));width:34em;height:45.4em;margin:auto}}
+#ouvrir{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;z-index:1}
 .titre{position:absolute;left:0;right:3%;top:30%;text-align:center;font:3.5em/1.02 var(--main);transform:rotate(-3deg)}
 .pied{position:absolute;left:9%;bottom:15.5%;font:1.5em/1.35 var(--main)}
 .sceau{position:absolute;background:var(--sang);color:var(--craie);font-family:var(--kanji);writing-mode:vertical-rl;display:grid;place-items:center;border-radius:.1em .06em .12em .08em;box-shadow:inset 0 0 0 .07em var(--sang),inset 0 0 0 .11em #efece4b0;mix-blend-mode:multiply;opacity:.93}
 .couverture .sceau{right:12%;bottom:15%;font-size:3em;line-height:1.05;width:1.6em;height:2.75em;transform:rotate(4deg)}
-.couverture .appel{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,#0000 20%,#08070c1c 70%);transition:opacity .4s}
+.couverture .appel{position:absolute;top:0;right:0;bottom:0;left:0;background:radial-gradient(circle at 50% 38%,#0000 20%,#08070c1c 70%);transition:opacity .4s}
 #ouvrir:hover~.appel{opacity:0}
 
 /* Peintures épinglées */
-.carte{position:absolute;left:2.1em;right:2.1em;top:2.6em;aspect-ratio:82/100;background:var(--img-carte) 0 0/100% 100%;transform:rotate(-1.3deg);filter:drop-shadow(0 .3em .45em #0007)}
+.carte{position:absolute;left:2.1em;right:2.1em;top:2.6em;background:var(--img-carte) 0 0/100% 100%;transform:rotate(-1.3deg);filter:drop-shadow(0 .3em .45em #0007)}
 .carte::before,.carte::after{content:"";position:absolute;top:-1em;width:5.2em;height:2em;background:#cfc8b6d9;clip-path:polygon(0 8%,3% 0,98% 4%,100% 40%,97% 100%,2% 95%,0 60%)}
 .carte::before{left:-1.3em;transform:rotate(-38deg)}.carte::after{right:-1.3em;transform:rotate(36deg)}
-.peinture{position:absolute;inset:3.2% 4% 11%;background-size:cover;background-position:center;mix-blend-mode:multiply}
+.peinture{position:absolute;top:3.2%;right:4%;bottom:11%;left:4%;background-size:cover;background-position:center;mix-blend-mode:multiply}
 .legende{position:absolute;left:7%;right:7%;bottom:3.2%;font:1.35em/1.2 var(--main)}
-@media not all and (min-width:900px) and (min-aspect-ratio:11/10){.legende{font-size:1.08em}.carte{position:relative;left:auto;right:auto;top:auto;margin:1.4em .4em 1em}}
+@media not all and (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){.legende{font-size:1.08em}.carte{position:relative;left:auto;right:auto;top:auto;margin:1.4em .4em 1em}}
 
 /* Rapport */
 h2{font:2.35em/1.05 var(--main);margin-bottom:.2em}
 .date{font-size:.95em;margin-bottom:1.6em}
 .rapport p{margin-bottom:.8em;max-width:33em;font-size:1.06em;line-height:1.5}.rapport .date{margin-bottom:1.2em}
 .ajout{font-family:var(--main);color:var(--sang)}
-.main{position:absolute;right:.5em;bottom:.3em;width:10.6em;aspect-ratio:620/760;background:var(--img-main) center/contain no-repeat;transform:rotate(9deg);mix-blend-mode:multiply}
+.gabarit{display:block;padding-bottom:121.95%}   /* garde les proportions de la carte */
+.main::before,.doigts::before{content:"";display:block;padding-bottom:122.58%}
+.doigts::before{padding-bottom:57.7%}
+.main{position:absolute;right:.5em;bottom:.3em;width:10.6em;background:var(--img-main) center/contain no-repeat;transform:rotate(9deg);mix-blend-mode:multiply}
 .rapport .ajout{position:absolute;left:2.4em;bottom:2.6em;width:9em;font-size:1.45em;line-height:1.3;transform:rotate(-3deg);max-width:none;margin:0}
-@media not all and (min-width:900px) and (min-aspect-ratio:11/10){.rapport{padding-bottom:15em!important}.main{width:11em}.rapport .ajout{left:1.3em;width:7em;bottom:3.4em}}
+@media not all and (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){.rapport{padding-bottom:15em!important}.main{width:11em}.rapport .ajout{left:1.3em;width:7em;bottom:3.4em}}
 
 /* Carnet */
 .carnet{font:1.2em/1.5 var(--main)}
 .nuit{margin-bottom:1.15em}
 .nuit b{display:block;font-weight:400;font-size:1.22em;line-height:1.3;border-bottom:.09em solid var(--encre);width:max-content;padding-right:.8em;margin-bottom:.2em}
-.doigts{position:absolute;width:15em;aspect-ratio:520/300;background:var(--img-doigts) center/contain no-repeat;mix-blend-mode:multiply}
+.doigts{position:absolute;width:15em;background:var(--img-doigts) center/contain no-repeat;mix-blend-mode:multiply}
 .derniere{font:2.2em/1.12 var(--main);transform:rotate(-2.5deg);margin-top:.35em;max-width:6.6em}
 .carnet .main{right:.2em;bottom:-1.2em;width:10.4em;transform:rotate(-20deg)}
 .traine{position:absolute;left:0;right:0;bottom:1.2em;height:9em;background:var(--img-tache) center/100% 100% no-repeat;mix-blend-mode:multiply}
 
-@media not all and (min-width:900px) and (min-aspect-ratio:11/10){.carnet{padding-bottom:3.6em}.carnet .main{width:8em;right:-.4em;bottom:-.8em}.derniere{font-size:1.75em}}
+@media not all and (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){.carnet{padding-bottom:3.6em}.carnet .main{width:8em;right:-.4em;bottom:-.8em}.derniere{font-size:1.75em}}
 
 /* Croquis */
 .retournable{transition:transform .28s ease-in}
 .retournable.tranche{transform:rotate(-1.3deg) scaleX(.02)}
-.dosmot{position:absolute;inset:19% 9% auto 11%;font:min(2.35em,7.4vw)/1.35 var(--main);transform:rotate(-2deg)}
+.dosmot{position:absolute;top:19%;right:9%;bottom:auto;left:11%;font:min(2.35em,7.4vw)/1.35 var(--main);transform:rotate(-2deg)}
 .carte .doigts{right:4%;bottom:6%;transform:rotate(12deg)}
-.retourner{position:absolute;left:50%;bottom:1.1em;margin-left:-75px;z-index:2}
-@media not all and (min-width:900px) and (min-aspect-ratio:11/10){.carte .doigts{width:10em;bottom:4%}.retourner{position:relative;display:block;bottom:auto;margin-top:.4em}}
+@media (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){.retourner{width:8em!important;height:2.5em!important;font-size:1.13em!important}}
+.retourner{position:absolute;left:50%;bottom:1.1em;margin-left:-4em;z-index:2}
+@media not all and (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){.carte .doigts{width:10em;bottom:4%}.retourner{position:relative;display:block;bottom:auto;margin-top:.4em}}
 </style>
 
 <style>
@@ -124,15 +135,15 @@ h2{font:2.35em/1.05 var(--main);margin-bottom:.2em}
 .couverture .sceau{right:7%;bottom:14.5%}
 /* Essai de rattachement */
 .fiche{overflow:hidden;--fil:#184e8c}
-#toile{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.essai{position:absolute;inset:0;transition:opacity .8s,visibility 0s .8s}
+#toile{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none}
+.essai{position:absolute;top:0;right:0;bottom:0;left:0;transition:opacity .8s,visibility 0s .8s}
 .close-projet .essai{opacity:0;visibility:hidden}
 .etat{position:absolute;left:1.5em;top:1.6em;width:7.2em;font:1.45em/1.25 var(--main)}
 .numero{position:absolute;right:1.6em;top:1.7em;font:1.35em/1.2 var(--main);color:#5a5358}
 .prise,.attache{position:absolute;left:0;top:0;touch-action:none}
 .prise{min-width:46px;height:3.5em;margin:-1.1em 0 0;padding:1.5em 2px 0;white-space:nowrap;font:max(14px,1.02em)/1.2 var(--main);cursor:grab;transition:color .15s}
 .prise:hover{color:var(--fil)}.prise[aria-pressed=true]{color:var(--fil);pointer-events:none}
-.tenu .prise{cursor:pointer;height:46px;padding:12px 2px 0;margin-top:0}
+.tenu .prise{cursor:pointer;height:2.8em;padding:.7em 2px 0;margin-top:0}
 .attache{width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%}
 .cloture{opacity:0;visibility:hidden}
 .close-projet .cloture{opacity:1;visibility:visible;transition:opacity 1.6s .5s}
@@ -149,14 +160,14 @@ h2{font:2.35em/1.05 var(--main);margin-bottom:.2em}
 .rapport ol{list-style:none;margin:-.2em 0 0 .2em}.rapport ol li{position:relative;padding-left:1.5em;margin-bottom:.4em;font-size:1.06em;line-height:1.45}
 .rapport ol li::before{content:"";position:absolute;left:.1em;top:.55em;width:.75em;height:.32em;background:var(--encre);border-radius:60% 30% 70% 40%;transform:rotate(-24deg)}
 .exo{display:grid;grid-template-columns:6.3em minmax(0,1fr);gap:1.1em;align-items:center;margin-bottom:.35em}
-.exo i{aspect-ratio:210/230;background:var(--img-exercices) 0 0/400% 100% no-repeat;mix-blend-mode:multiply}
-.exo p{margin:0}.exo b{display:block;font:1.5em/1.2 var(--main)}
+.exo i{background:var(--img-exercices) 0 0/400% 100% no-repeat;mix-blend-mode:multiply}
+.exo i::before{content:"";display:block;padding-bottom:109.5%}.exo p{margin:0}.exo b{display:block;font:1.5em/1.2 var(--main)}
 .maniement dl{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:.55em .8em;align-items:baseline;margin:0 0 1.5em}
 .maniement dt,.maniement dd{font:1.55em/1.2 var(--main)}.maniement dl{font-size:1em}.maniement dt{color:#184e8c}
 .maniement dl{grid-template-columns:9.6em minmax(0,1fr)}
 .maniement .doigts{right:1.4em;bottom:1em;width:12em;transform:rotate(-8deg)}
 .dosmot{font-size:min(2.2em,7.2vw)!important}
-@media not all and (min-width:900px) and (min-aspect-ratio:11/10){
+@media not all and (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){
   .fiche{min-height:0!important;height:max(560px,min(150vw,calc(100vh - 84px)))}
   .fiche.close-projet{height:auto;padding-bottom:21em!important}
   .fiche dl{grid-template-columns:minmax(0,1fr);gap:0}.fiche dd{margin-bottom:.6em}
@@ -165,7 +176,7 @@ h2{font:2.35em/1.05 var(--main);margin-bottom:.2em}
   .rapport{padding-bottom:3em!important}.maniement{padding-bottom:7.5em!important}.maniement dt,.maniement dd{font-size:1.24em}.maniement dl{grid-template-columns:7.6em minmax(0,1fr)}
 }
 #reprendre{left:auto;right:1.2em;margin:0;bottom:1.1em}
-@media not all and (min-width:900px) and (min-aspect-ratio:11/10){#reprendre{position:absolute}}
+@media not all and (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){#reprendre{position:absolute}}
 </style>
 
 <main class="scene close" id="scene">
@@ -214,7 +225,7 @@ h2{font:2.35em/1.05 var(--main);margin-bottom:.2em}
         <div class="doigts"></div>
       </section></div>
       <div class="face verso" data-p="5"><section class="page p1" aria-label="Planche de la main">
-        <div class="carte retournable" id="croquis">
+        <div class="carte retournable" id="croquis"><i class="gabarit"></i>
           <div id="recto"><div class="peinture" id="portrait" role="img" aria-label="Étude à l’encre : une main tendue vers le bas, un fil bleu au bout de chaque doigt" style="background-image:var(--img-fils)"></div><p class="legende">Main gauche, cinq fils.</p></div>
           <div id="envers" hidden><p class="dosmot">Douze battements,<br>puis la main<br>oublie un doigt.<br>Le plus petit<br>en premier.</p><div class="doigts"></div></div>
         </div>
@@ -259,7 +270,7 @@ h2{font:2.35em/1.05 var(--main);margin-bottom:.2em}
         <span class="appel"></span>
       </div>
       <div class="face verso carton" data-p="1">
-        <figure class="carte"><div class="peinture" role="img" aria-label="Peinture à l’encre : un convoi traverse les dunes vers une passe entre deux falaises, un village au fond" style="background-image:var(--img-desert)"></div><figcaption class="legende">Sunagakure, vue de la passe.</figcaption></figure>
+        <figure class="carte"><i class="gabarit"></i><div class="peinture" role="img" aria-label="Peinture à l’encre : un convoi traverse les dunes vers une passe entre deux falaises, un village au fond" style="background-image:var(--img-desert)"></div><figcaption class="legende">Sunagakure, vue de la passe.</figcaption></figure>
       </div>
     </div>
 
@@ -281,7 +292,7 @@ const REGLAGES = {
 };
 const $ = id => document.getElementById(id);
 const scene = $('scene');
-const large = matchMedia('(min-width:900px) and (min-aspect-ratio:11/10)');
+const large = matchMedia('(min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10)');
 
 /* ---------- Le seul son : le papier d'une page qui se tourne ---------- */
 let audio = null;
@@ -311,7 +322,7 @@ const CIBLES = [['tete','Tête','hd'],['eventail','Main à l’éventail','mg'],
 const toile = $('toile'), cx = toile.getContext('2d'), etat = $('etat'), essai = { active: false };
 const planche = new Image();
 addEventListener('DOMContentLoaded', () => {   // les images sont en bas du fichier
-  planche.src = getComputedStyle(document.documentElement).getPropertyValue('--img-pieces').trim().replace(/^url\(["']?|["']?\)$/g, '');
+  planche.src = getComputedStyle(document.documentElement).getPropertyValue('--img-pieces').trim().replace(/\\/g, '').replace(/^url\(["']?|["']?\)$/g, '');   // les anciens moteurs ajoutent des \ dans l'adresse
 });
 let L = 0, H = 0, S = 1, M = 1, sol = 0, phase = 'poser', choix = -1, glisse = false, souris = { x: 0, y: 0 }, vise = { x: 0, y: 0 }, main = { x: 0, y: 0 }, fautes = 0, numero = 31, debut = 0, temps = 0, minuteries = [];
 const P = {}, liens = [], fils = DOIGTS.map(() => ({ cible: -1, long: 0, but: 0, plie: 0 })), debris = [];
@@ -333,13 +344,13 @@ function preparer() {
 function mesurer() {
   const l = $('fiche').clientWidth, h = $('fiche').clientHeight; if (!l || !h || (l === L && h === H)) return;
   L = l; H = h; const f = Math.min(devicePixelRatio || 1, 2); toile.width = L * f; toile.height = H * f; cx.setTransform(f, 0, 0, f, 0, 0);
-  if (phase !== 'fini') { S = Math.min(H * .46 / 820, L / 640); M = Math.min(H * .30 / 545, L * .46 / 390); } sol = H - 50 - 44 * S; preparer();
+  if (phase !== 'fini') { S = Math.min(H * .46 / 820, L / 640); M = Math.min(H * .30 / 545, L * .46 / 390); } sol = H - 50 * gras() - 44 * S; preparer();
   if (phase === 'poser') coucher(); else if (phase === 'fini') { placer(COUCHE, L * (L < 460 ? .06 : .3), sol - 330 * S); for (let i = 0; i < 260; i++) physique(1 / 90, 1); }
 }
 function coucher() { placer(COUCHE, L / 2 + 6 * S, H * .935 - 560 * S); }
 const base = () => ({ x: L / 2 - 6, y: H * .30 - 615 * M });
 const bout = i => { const b = PIECES.bouts[i]; return { x: main.x + (b[0] - PIECES.griffe[4]) * M, y: main.y + b[1] * M }; };
-const perle = i => phase === 'tenir' ? { x: L * (.125 + .182 * i), y: H - (i % 2 ? 46 : 60) } : ({ x: L * (.125 + .182 * i), y: H * .30 + (i % 2 ? 62 : 34) });
+const perle = i => phase === 'tenir' ? { x: L * (.125 + .182 * i), y: H - (i % 2 ? 46 : 60) * gras() } : ({ x: L * (.125 + .182 * i), y: H * .30 + (i % 2 ? 62 : 34) * gras() });
 
 function physique(dt, g) {
   for (const k in P) { const p = P[k], vx = (p.x - p.px) * .988, vy = (p.y - p.py) * .988; p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + 1500 * g * dt * dt; }
@@ -370,9 +381,10 @@ function trait(a, b, mou, alpha, tremble, plie) {
     i ? cx.lineTo(x, y) : cx.moveTo(x, y);
   }
   cx.lineCap = cx.lineJoin = 'round';
-  cx.strokeStyle = `rgba(74,140,210,${.24 * alpha})`; cx.lineWidth = 7; cx.stroke(); cx.strokeStyle = `rgba(24,78,140,${alpha})`; cx.lineWidth = 2; cx.stroke();
+  cx.strokeStyle = `rgba(74,140,210,${.24 * alpha})`; cx.lineWidth = 7 * gras(); cx.stroke(); cx.strokeStyle = `rgba(24,78,140,${alpha})`; cx.lineWidth = 2 * gras(); cx.stroke();
 }
 let opaciteMain = 1, lache = false;
+const gras = () => Math.max(1, H / 760);   // épaisseur des fils selon la taille de l'écran
 function dessiner() {
   cx.clearRect(0, 0, L, H); if (!planche.complete || !planche.naturalWidth) return;
   const mi = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
@@ -381,7 +393,7 @@ function dessiner() {
   piece('torse', P.cou, mi(P.hg, P.hr)); piece('tete', P.cou, { x: 2 * P.cou.x - P.hd.x, y: 2 * P.cou.y - P.hd.y });
   piece('avant', P.cd, P.md, 1); piece('bras', P.ed, P.cd, 1); piece('eventail', P.cg, P.mg); piece('bras', P.eg, P.cg);
   if (phase === 'poser') CIBLES.forEach(([, , k], i) => {
-    if (fils.some(f => f.cible === i)) return; const p = P[k], r = 13 + Math.sin(temps * 3 + i) * 2;
+    if (fils.some(f => f.cible === i)) return; const p = P[k], r = (13 + Math.sin(temps * 3 + i) * 2) * gras();
     cx.beginPath(); cx.arc(p.x, p.y, r, 0, 7); cx.fillStyle = choix >= 0 ? 'rgba(74,140,210,.42)' : 'rgba(74,140,210,.2)'; cx.fill(); cx.strokeStyle = '#184e8c'; cx.lineWidth = 2; cx.stroke();
   });
   if (opaciteMain <= 0) return;
@@ -392,7 +404,7 @@ function dessiner() {
     if (f.cible >= 0) { const p = P[CIBLES[f.cible][2]], d = Math.hypot(p.x - a.x, p.y - a.y); trait(a, p, Math.max(0, (f.long - f.plie - d)) * .5, 1 - fatigue * .35, .5 + fatigue * fatigue * 5); }
     else if (phase === 'poser') {
       const b = i === choix ? souris : perle(i); trait(a, b, i === choix ? 8 : 5, 1, .4);
-      cx.beginPath(); cx.arc(b.x, b.y, i === choix ? 8 : 6, 0, 7); cx.fillStyle = '#184e8c'; cx.fill();
+      cx.beginPath(); cx.arc(b.x, b.y, (i === choix ? 8 : 6) * gras(), 0, 7); cx.fillStyle = '#184e8c'; cx.fill();
     }
   });
   for (const d of debris) { d.v += .35; d.y += d.v; d.vie -= .022; if (d.vie > 0) trait({ x: d.x, y: d.y }, { x: d.x + d.dx, y: d.y + d.dy }, 6, d.vie, 2, d.plie); }
@@ -413,7 +425,7 @@ const prises = DOIGTS.map(([id, n], i) => { const b = document.createElement('bu
 const attaches = CIBLES.map(([id, n], i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'attache'; b.id = 'attache-' + id; b.setAttribute('aria-label', n); $('prises').append(b); b.addEventListener('click', () => poser(i)); return b; });
 function choisir(i) { choix = i; prises.forEach((b, j) => b.setAttribute('aria-pressed', j === i)); const p = perle(i); souris = { x: p.x, y: p.y }; etat.textContent = DOIGTS[i][1] + '.'; }
 const position = e => { const r = toile.getBoundingClientRect(); souris = { x: (e.clientX - r.left) * L / r.width, y: (e.clientY - r.top) * H / r.height }; };
-function plusProche() { let m = -1, d = 40; CIBLES.forEach(([, , k], i) => { const e = Math.hypot(P[k].x - souris.x, P[k].y - souris.y); if (e < d && !fils.some(f => f.cible === i)) { d = e; m = i; } }); return m; }
+function plusProche() { let m = -1, d = 40 * gras(); CIBLES.forEach(([, , k], i) => { const e = Math.hypot(P[k].x - souris.x, P[k].y - souris.y); if (e < d && !fils.some(f => f.cible === i)) { d = e; m = i; } }); return m; }
 addEventListener('pointermove', e => { if (!essai.active) return; position(e); if (phase === 'tenir' && !lache) vise = { x: souris.x, y: souris.y }; });
 addEventListener('pointerup', e => { if (!glisse) return; glisse = false; position(e); const c = plusProche(); if (c >= 0) poser(c); });
 function poser(c) {
@@ -441,16 +453,16 @@ function tenir() {
 }
 function plier(i) { const f = fils[i]; if (f.cible < 0) return; f.plie = 95 * S; setTimeout(() => { f.plie = 0; }, 420); }
 function clore() {
-  phase = 'fini'; $('fiche').classList.add('close-projet'); $('cloture').removeAttribute('aria-hidden'); $('cloture').inert = false; $('essai').inert = true; etat.textContent = 'Projet suspendu.';
+  phase = 'fini'; $('fiche').classList.add('close-projet'); $('cloture').removeAttribute('aria-hidden'); figer($('cloture'), false); figer($('essai'), true); etat.textContent = 'Projet suspendu.';
   if (!large.matches) scene.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function recommencer() {
   minuteries.forEach(clearTimeout); minuteries = []; phase = 'poser'; choix = -1; glisse = lache = false; debris.length = 0; opaciteMain = 1; fils.forEach(f => { f.cible = -1; f.plie = 0; });
-  $('fiche').classList.remove('close-projet'); $('cloture').setAttribute('aria-hidden', 'true'); $('cloture').inert = true; $('essai').inert = false; $('essai').classList.remove('tenu');
+  $('fiche').classList.remove('close-projet'); $('cloture').setAttribute('aria-hidden', 'true'); figer($('cloture'), true); figer($('essai'), false); $('essai').classList.remove('tenu');
   prises.forEach(b => { b.hidden = false; b.setAttribute('aria-pressed', false); }); etat.textContent = 'Cinq fils, cinq attaches.'; $('numero').textContent = 'Essai ' + numero; L = 0; mesurer();
 }
 $('reprendre').addEventListener('click', () => { numero++; fautes = 0; recommencer(); if (!large.matches) scene.scrollTop = 0; });
-$('cloture').inert = true;
+figer($('cloture'), true);
 
 let avantT = 0, reste = 0;
 function boucle(ms) {
@@ -472,17 +484,19 @@ requestAnimationFrame(boucle);
 const faces = [...document.querySelectorAll('.face')], feuillets = [...document.querySelectorAll('.feuillet')];
 let page = 0;
 const bloque = false;
+function figer(e, oui) { e.toggleAttribute('inert', oui); }
 const double = p => Math.ceil(p / 2);   // page seule -> double page
 function montrer(p) {
   page = p; const k = double(p);
   scene.classList.toggle('close', p === 0);
   for (const f of feuillets) {
     const i = +f.dataset.f, tourne = k > i;
+    f.classList.toggle('tourne', tourne);
     f.style.transform = large.matches ? (tourne ? `rotateY(-180deg) translateZ(${-(i + 1) * 1.5}px)` : `rotateY(0deg) translateZ(${(3 - i) * 1.5}px)`) : '';
   }
   for (const f of faces) {
     const q = +f.dataset.p, vue = large.matches ? double(q) === k : q === p;
-    f.classList.toggle('vue', q === p); f.inert = !vue; f.setAttribute('aria-hidden', !vue);
+    f.classList.toggle('vue', q === p); figer(f, !vue); f.setAttribute('aria-hidden', !vue);
   }
   $('avant').disabled = p <= 1; $('apres').disabled = large.matches ? k >= 3 : p >= 6;
   const la = large.matches ? k === 3 : p === 6;
@@ -507,8 +521,10 @@ large.addEventListener('change', () => montrer(page));
 
 /* La lampe suit la main */
 const lueur = $('lueur');
+let lampe = 0;
 addEventListener('pointermove', e => {
-  if (e.pointerType !== 'mouse') return;
+  if (e.pointerType !== 'mouse' || e.timeStamp - lampe < 40) return;
+  lampe = e.timeStamp;
   const r = lueur.getBoundingClientRect();
   const doux = v => Math.max(8, Math.min(92, 50 + (v * 100 - 50) * .7)) + '%';
   lueur.style.setProperty('--x', doux((e.clientX - r.left) / r.width)); lueur.style.setProperty('--y', doux((e.clientY - r.top) / r.height));
@@ -535,7 +551,7 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') return aller(1);
   if (e.key === 'ArrowLeft') return aller(-1);
   if (e.key === 'Escape') return refermer();
-  const m = /^(?:Digit|Numpad)([1-5])$/.exec(e.code);   // 1 à 5 : du pouce à l'auriculaire
+  const m = /^(?:Digit|Numpad)([1-5])$/.exec(e.code) || /^([1-5])$/.exec(e.key);   // 1 à 5 : du pouce à l'auriculaire
   if (m && essai.active) { if (phase === 'tenir') plier(m[1] - 1); else if (phase === 'poser' && fils[m[1] - 1].cible < 0) choisir(m[1] - 1); }
 });
 montrer(0);

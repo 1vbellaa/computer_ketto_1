@@ -20,7 +20,8 @@ html,body{height:100%;margin:0;background:transparent}
 body{overflow:hidden;color:var(--encre);font:16px/1.55 var(--rapport)}
 h1,h2,p,ol,dl,dd,figure{margin:0;padding:0}h1,h2,dt{font-weight:400}ol{list-style:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;padding:0;background:none}
-:focus-visible{outline:2px solid var(--sang);outline-offset:4px}
+:focus{outline:none}:focus-visible{outline:2px solid var(--sang);outline-offset:4px}
+button:focus:not(:focus-visible){outline:none}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -32,36 +33,42 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;padding:0;background:n
 /* La chemise, ses feuillets et la lampe */
 .scene{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .livre{position:relative;width:34em;height:45.4em;flex:none}
-.face{position:absolute;inset:0}
+.face{position:absolute;top:0;right:0;bottom:0;left:0}
 .carton{background:var(--img-carton) 0 0/100% 100%}
-.page{position:absolute;inset:1.1em 1em 1.1em .5em;padding:3em 3em 2.4em 3.4em;background-size:100% 100%;box-shadow:0 .25em .9em #0006}
-.verso .page{inset:1.1em .5em 1.1em 1em}
+.page{position:absolute;top:1.1em;right:1em;bottom:1.1em;left:.5em;padding:3em 3em 2.4em 3.4em;background-size:100% 100%;box-shadow:0 .25em .9em #0006}
+.verso .page{top:1.1em;right:.5em;bottom:1.1em;left:1em}
 .p1{background-image:var(--img-papier1)}.p2{background-image:var(--img-papier2)}.p3{background-image:var(--img-papier3)}
-.lueur{position:absolute;inset:.2em;pointer-events:none;background:radial-gradient(circle 44em at var(--x,50%) var(--y,40%),#ffd9a01c,#0000 34%,#08070c42 66%,#08070c80)}
+.lueur{position:absolute;top:.2em;right:.2em;bottom:.2em;left:.2em;pointer-events:none;background:radial-gradient(circle 44em at var(--x,50%) var(--y,40%),#ffd9a01c,#0000 34%,#08070c42 66%,#08070c80)}
 .commandes{display:flex;gap:6px;min-height:52px;transition:opacity .5s}
 .commandes button,.retourner{width:150px;height:46px;padding-bottom:3px;background:var(--img-touche) center/100% 100% no-repeat;color:var(--craie);font:19px/1 var(--main);transition:transform .15s}
+.commandes button{color:var(--encre);background:var(--img-carte) 50% 46%/150% 520%;-webkit-clip-path:polygon(0 12%,4% 3%,30% 6%,62% 0,97% 5%,100% 30%,98% 66%,100% 92%,72% 97%,41% 93%,9% 100%,1% 88%,2% 50%);clip-path:polygon(0 12%,4% 3%,30% 6%,62% 0,97% 5%,100% 30%,98% 66%,100% 92%,72% 97%,41% 93%,9% 100%,1% 88%,2% 50%)}
 .commandes button:hover,.retourner:hover{transform:scale(1.05)}
+.commandes button:focus-visible{outline:none;text-decoration:underline}
 .commandes button:disabled{opacity:.35;cursor:default;transform:none}
 .close .commandes{opacity:0;pointer-events:none}
 
-@media (min-width:900px) and (min-aspect-ratio:11/10){
+@media (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){
   .scene{perspective:2600px}
-  .livre{font-size:min(calc(100vw / 72),calc((100vh - 76px) / 46.4));transform-style:preserve-3d;transform:translateX(17em);transition:transform 1s cubic-bezier(.5,0,.2,1)}
+  .scene{font-size:min(calc(100vw / 72),calc((100vh - 14px) / 49.4));gap:.5em}   /* tout suit la taille de la fenêtre */
+  .commandes{min-height:2.9em;gap:.35em}.commandes button{width:7.4em;height:2.5em;font-size:1.13em}
+  .retourner{width:8em;height:2.5em;margin-left:-4em;font-size:1.13em}
+  .livre{transform-style:preserve-3d;transform:translateX(17em);transition:transform 1s cubic-bezier(.5,0,.2,1)}
   .close .livre{transform:none}
-  .feuillet{pointer-events:none;position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,.05,.25,1)}
-  .face:not([inert]){pointer-events:auto}
+  .feuillet{pointer-events:none;position:absolute;top:0;right:0;bottom:0;left:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,.05,.25,1)}
+  .face{pointer-events:auto;transition:visibility 0s .38s}.face[inert]{pointer-events:none}
+  .tourne .recto,.feuillet:not(.tourne) .verso{visibility:hidden}   /* chaque page se cache à mi-course */
   .face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
   .feuillet .verso{transform:rotateY(180deg)}
-  .livre{pointer-events:none}.commandes{z-index:3}.socle{transform:translateZ(.5px)}.socle>.carton{position:absolute;inset:0;transform:scaleX(-1)}
+  .livre{pointer-events:none}.commandes{z-index:3}.socle{transform:translateZ(.5px)}.socle>.carton{position:absolute;top:0;right:0;bottom:0;left:0;transform:scaleX(-1)}
   .lueur{left:-33.8em;transform:translateZ(14px)}
   .close .lueur{left:.2em}
 }
-@media not all and (min-width:900px) and (min-aspect-ratio:11/10){
+@media not all and (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){
   .scene{justify-content:flex-start;overflow-y:auto;padding:10px 10px 0}
   .livre{width:100%;max-width:36em;height:auto;margin:auto 0 0}
-  .face{display:none;position:relative;inset:auto}
+  .face{display:none;position:relative;top:auto;right:auto;bottom:auto;left:auto}
   .face.vue{display:block}
-  .page,.verso .page{position:relative;inset:auto;margin:0;padding:2.6em 1.7em 2.2em;min-height:min(133vw,48em)}
+  .page,.verso .page{position:relative;top:auto;right:auto;bottom:auto;left:auto;margin:0;padding:2.6em 1.7em 2.2em;min-height:min(133vw,48em)}
   .page{box-shadow:none}.lueur{display:none}
   .face.carton,.socle>.carton{background:none}
   .commandes{position:sticky;bottom:0;flex:none;margin-bottom:auto;padding:4px 0;z-index:4}
@@ -72,56 +79,60 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;padding:0;background:n
 <style>
 /* Couverture */
 .couverture{background:var(--img-couverture) 0 0/100% 100%}
-@media not all and (min-width:900px) and (min-aspect-ratio:11/10){.couverture{font-size:min(16px,calc((100vw - 20px) / 34));height:45.4em}}
-#ouvrir{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+@media not all and (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){.couverture{font-size:min(16px,calc((100vw - 20px) / 34),calc((100vh - 84px) / 45.4));width:34em;height:45.4em;margin:auto}}
+#ouvrir{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;z-index:1}
 .titre{position:absolute;left:0;right:3%;top:30%;text-align:center;font:3.5em/1.02 var(--main);transform:rotate(-3deg)}
 .pied{position:absolute;left:9%;bottom:15.5%;font:1.5em/1.35 var(--main)}
 .sceau{position:absolute;background:var(--sang);color:var(--craie);font-family:var(--kanji);writing-mode:vertical-rl;display:grid;place-items:center;border-radius:.1em .06em .12em .08em;box-shadow:inset 0 0 0 .07em var(--sang),inset 0 0 0 .11em #efece4b0;mix-blend-mode:multiply;opacity:.93}
 .couverture .sceau{right:12%;bottom:15%;font-size:3em;line-height:1.05;width:1.6em;height:2.75em;transform:rotate(4deg)}
-.couverture .appel{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,#0000 20%,#08070c1c 70%);transition:opacity .4s}
+.couverture .appel{position:absolute;top:0;right:0;bottom:0;left:0;background:radial-gradient(circle at 50% 38%,#0000 20%,#08070c1c 70%);transition:opacity .4s}
 #ouvrir:hover~.appel{opacity:0}
 
 /* Peintures épinglées */
-.carte{position:absolute;left:2.1em;right:2.1em;top:2.6em;aspect-ratio:82/100;background:var(--img-carte) 0 0/100% 100%;transform:rotate(-1.3deg);filter:drop-shadow(0 .3em .45em #0007)}
+.carte{position:absolute;left:2.1em;right:2.1em;top:2.6em;background:var(--img-carte) 0 0/100% 100%;transform:rotate(-1.3deg);filter:drop-shadow(0 .3em .45em #0007)}
 .carte::before,.carte::after{content:"";position:absolute;top:-1em;width:5.2em;height:2em;background:#cfc8b6d9;clip-path:polygon(0 8%,3% 0,98% 4%,100% 40%,97% 100%,2% 95%,0 60%)}
 .carte::before{left:-1.3em;transform:rotate(-38deg)}.carte::after{right:-1.3em;transform:rotate(36deg)}
-.peinture{position:absolute;inset:3.2% 4% 11%;background-size:cover;background-position:center;mix-blend-mode:multiply}
+.peinture{position:absolute;top:3.2%;right:4%;bottom:11%;left:4%;background-size:cover;background-position:center;mix-blend-mode:multiply}
 .legende{position:absolute;left:7%;right:7%;bottom:3.2%;font:1.35em/1.2 var(--main)}
-@media not all and (min-width:900px) and (min-aspect-ratio:11/10){.legende{font-size:1.08em}.carte{position:relative;left:auto;right:auto;top:auto;margin:1.4em .4em 1em}}
+@media not all and (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){.legende{font-size:1.08em}.carte{position:relative;left:auto;right:auto;top:auto;margin:1.4em .4em 1em}}
 
 /* Rapport */
 h2{font:2.35em/1.05 var(--main);margin-bottom:.2em}
 .date{font-size:.95em;margin-bottom:1.6em}
 .rapport p{margin-bottom:.8em;max-width:33em;font-size:1.06em;line-height:1.5}.rapport .date{margin-bottom:1.2em}
 .ajout{font-family:var(--main);color:var(--sang)}
-.main{position:absolute;right:.5em;bottom:.3em;width:10.6em;aspect-ratio:620/760;background:var(--img-main) center/contain no-repeat;transform:rotate(9deg);mix-blend-mode:multiply}
+.gabarit{display:block;padding-bottom:121.95%}   /* garde les proportions de la carte */
+.main::before,.doigts::before{content:"";display:block;padding-bottom:122.58%}
+.doigts::before{padding-bottom:57.7%}
+.main{position:absolute;right:.5em;bottom:.3em;width:10.6em;background:var(--img-main) center/contain no-repeat;transform:rotate(9deg);mix-blend-mode:multiply}
 .rapport .ajout{position:absolute;left:2.4em;bottom:2.6em;width:9em;font-size:1.45em;line-height:1.3;transform:rotate(-3deg);max-width:none;margin:0}
-@media not all and (min-width:900px) and (min-aspect-ratio:11/10){.rapport{padding-bottom:15em!important}.main{width:11em}.rapport .ajout{left:1.3em;width:7em;bottom:3.4em}}
+@media not all and (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){.rapport{padding-bottom:15em!important}.main{width:11em}.rapport .ajout{left:1.3em;width:7em;bottom:3.4em}}
 
 /* Carnet */
 .carnet{font:1.2em/1.5 var(--main)}
 .nuit{margin-bottom:1.15em}
 .nuit b{display:block;font-weight:400;font-size:1.22em;line-height:1.3;border-bottom:.09em solid var(--encre);width:max-content;padding-right:.8em;margin-bottom:.2em}
-.doigts{position:absolute;width:15em;aspect-ratio:520/300;background:var(--img-doigts) center/contain no-repeat;mix-blend-mode:multiply}
+.doigts{position:absolute;width:15em;background:var(--img-doigts) center/contain no-repeat;mix-blend-mode:multiply}
 .derniere{font:2.2em/1.12 var(--main);transform:rotate(-2.5deg);margin-top:.35em;max-width:6.6em}
 .carnet .main{right:.2em;bottom:-1.2em;width:10.4em;transform:rotate(-20deg)}
 .traine{position:absolute;left:0;right:0;bottom:1.2em;height:9em;background:var(--img-tache) center/100% 100% no-repeat;mix-blend-mode:multiply}
 
-@media not all and (min-width:900px) and (min-aspect-ratio:11/10){.carnet{padding-bottom:3.6em}.carnet .main{width:8em;right:-.4em;bottom:-.8em}.derniere{font-size:1.75em}}
+@media not all and (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){.carnet{padding-bottom:3.6em}.carnet .main{width:8em;right:-.4em;bottom:-.8em}.derniere{font-size:1.75em}}
 
 /* Croquis */
 .retournable{transition:transform .28s ease-in}
 .retournable.tranche{transform:rotate(-1.3deg) scaleX(.02)}
-.dosmot{position:absolute;inset:19% 9% auto 11%;font:min(2.35em,7.4vw)/1.35 var(--main);transform:rotate(-2deg)}
+.dosmot{position:absolute;top:19%;right:9%;bottom:auto;left:11%;font:min(2.35em,7.4vw)/1.35 var(--main);transform:rotate(-2deg)}
 .carte .doigts{right:4%;bottom:6%;transform:rotate(12deg)}
-.retourner{position:absolute;left:50%;bottom:1.1em;margin-left:-75px;z-index:2}
-@media not all and (min-width:900px) and (min-aspect-ratio:11/10){.carte .doigts{width:10em;bottom:4%}.retourner{position:relative;display:block;bottom:auto;margin-top:.4em}}
+@media (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){.retourner{width:8em!important;height:2.5em!important;font-size:1.13em!important}}
+.retourner{position:absolute;left:50%;bottom:1.1em;margin-left:-4em;z-index:2}
+@media not all and (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){.carte .doigts{width:10em;bottom:4%}.retourner{position:relative;display:block;bottom:auto;margin-top:.4em}}
 </style>
 
 <style>
 /* Feuille noire */
 .ordre{overflow:hidden}
-@media (min-width:900px) and (min-aspect-ratio:11/10){.ordre{padding:2.7em 2.3em 1.6em 2.7em}.aveu{width:5.2em;font-size:1.95em!important;line-height:1.08!important}}
+@media (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){.ordre{padding:2.7em 2.3em 1.6em 2.7em}.aveu{width:5.2em;font-size:1.95em!important;line-height:1.08!important}}
 .ordre dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:.55em .8em;align-items:baseline;margin-top:-.6em;line-height:1.42}
 .ordre dt{white-space:nowrap;font:1.02em/1.3 var(--main);color:#4c474b}
 .ordre .nom{font:2.7em/1.05 var(--main);white-space:nowrap}.ordre .mot{font:1.9em/1.05 var(--main)}
@@ -130,18 +141,18 @@ h2{font:2.35em/1.05 var(--main);margin-bottom:.2em}
 .signe-hokage b{display:block;font:1.7em/1.1 var(--main)}
 .signe-hokage .sceau{right:0;top:0;font-size:2em;line-height:1.05;width:2.5em;height:2.5em;transform:rotate(-4deg)}
 .aveu{position:absolute;left:1.5em;bottom:1.15em;font:2.1em/1 var(--main);color:var(--sang);transform:rotate(-4deg)}
-.noir{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:var(--img-papier3) 0 0/100% 100%;mask:var(--img-papier3) 0 0/100% 100%;pointer-events:none}
+.noir{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;-webkit-mask:var(--img-papier3) 0 0/100% 100%;mask:var(--img-papier3) 0 0/100% 100%;pointer-events:none}
 .rituel{position:absolute;left:0;right:0;bottom:4.4em;color:var(--craie);transition:opacity .9s,visibility 0s .9s}
 .leve .rituel{opacity:0;visibility:hidden}
 .cercle{position:relative;width:min(92%,23.5em);margin:0 auto 1.6em}
 .cercle::before{content:"";display:block;padding-bottom:100%}
-.cercle svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cercle svg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;overflow:visible}
 .orbe{fill:none;stroke:var(--craie);stroke-opacity:.5;stroke-width:2.5}
 .jauge{fill:none;stroke:var(--craie);stroke-width:7;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:200px 200px}
 .fil{stroke:var(--craie);stroke-width:6;stroke-linecap:round;stroke-dasharray:1;animation:trace .28s ease-out both}
 @keyframes trace{from{stroke-dashoffset:1}}
 .rompu .fil{stroke:#e2503c;opacity:0;transition:opacity .6s .15s}
-.coeur{position:absolute;inset:33%;display:grid;place-items:center;font:5em/1 var(--kanji);pointer-events:none}
+.coeur{position:absolute;top:33%;right:33%;bottom:33%;left:33%;display:grid;place-items:center;font:5em/1 var(--kanji);pointer-events:none}
 .coeur.frappe{animation:frappe .34s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes frappe{from{transform:scale(1.8);opacity:0}}
 .rompu .coeur{color:#e2503c}
@@ -156,11 +167,11 @@ h2{font:2.35em/1.05 var(--main);margin-bottom:.2em}
 .signe.trace i{background:var(--craie);color:var(--encre)}
 .signe:focus-visible{outline-color:var(--craie);outline-offset:0}
 .etat{text-align:center;font:1.3em/1.3 var(--main);min-height:1.3em;padding:0 1em}
-@media not all and (min-width:900px) and (min-aspect-ratio:11/10){.ordre dl{grid-template-columns:minmax(0,1fr);gap:0}.ordre dd{margin-bottom:.6em}.cercle{width:min(100%,21em)}.signe-hokage{margin-bottom:3em}.rituel{top:3.4em;bottom:auto}}
+@media not all and (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){.ordre dl{grid-template-columns:minmax(0,1fr);gap:0}.ordre dd{margin-bottom:.6em}.cercle{width:min(100%,21em)}.signe-hokage{margin-bottom:3em}.rituel{top:3.4em;bottom:auto}}
 
 /* L'encre qui gagne l'écran */
-#deborde{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
-.noyade{position:fixed;inset:0;z-index:21;display:grid;place-items:center;color:var(--craie);font:clamp(34px,6vw,76px)/1.1 var(--main);text-align:center;opacity:0;visibility:hidden;transition:opacity 1s,visibility 0s 1s}
+#deborde{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.noyade{position:fixed;top:0;right:0;bottom:0;left:0;z-index:21;display:grid;place-items:center;color:var(--craie);font:clamp(34px,6vw,76px)/1.1 var(--main);text-align:center;opacity:0;visibility:hidden;transition:opacity 1s,visibility 0s 1s}
 .noyade.la{opacity:1;visibility:visible;transition:opacity 1.2s}
 </style>
 <style>
@@ -176,8 +187,8 @@ h2{font:2.35em/1.05 var(--main);margin-bottom:.2em}
 .dosmot{font-size:min(2.05em,6.1vw)!important}
 .derniere{max-width:7.2em;font-size:1.95em}.carnet .main{width:9em;right:-.5em}
 .ordre .date{margin-bottom:1.5em}
-@media (min-width:900px) and (min-aspect-ratio:11/10){.aveu{width:6em!important;font-size:1.75em!important}}
-@media not all and (min-width:900px) and (min-aspect-ratio:11/10){.technique{padding-bottom:9em!important}.technique .ajout{bottom:2.4em;width:8em}.ordre{padding-bottom:6em!important}.aveu{font-size:1.5em}.derniere{font-size:1.65em}.carnet .main{width:7.4em}}
+@media (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){.aveu{width:6em!important;font-size:1.75em!important}}
+@media not all and (min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10){.technique{padding-bottom:9em!important}.technique .ajout{bottom:2.4em;width:8em}.ordre{padding-bottom:6em!important}.aveu{font-size:1.5em}.derniere{font-size:1.65em}.carnet .main{width:7.4em}}
 </style>
 
 <main class="scene close" id="scene">
@@ -224,7 +235,7 @@ h2{font:2.35em/1.05 var(--main);margin-bottom:.2em}
         <div class="main"></div>
       </div></section></div>
       <div class="face verso" data-p="5"><section class="page p1" aria-label="Planche">
-        <div class="carte retournable" id="croquis">
+        <div class="carte retournable" id="croquis"><i class="gabarit"></i>
           <div id="recto"><div class="peinture" id="portrait" role="img" aria-label="Planche à l’encre : un pantin de bois suspendu, un signe collé sur chaque articulation" style="background-image:var(--img-planche)"><div id="signes-pantin"></div></div><p class="legende">Pantin n° 7, de face.</p></div>
           <div id="envers" hidden><p class="dosmot">Ordre du réveil :<br>la main, le coude,<br>le genou, le pied,<br>la poitrine, le cou.<br>La tête en dernier.</p><div class="doigts"></div></div>
         </div>
@@ -269,7 +280,7 @@ h2{font:2.35em/1.05 var(--main);margin-bottom:.2em}
         <span class="appel"></span>
       </div>
       <div class="face verso carton" data-p="1">
-        <figure class="carte"><div class="peinture" id="atelier" role="img" aria-label="Peinture à l’encre : un atelier où pendent sept pantins de bois" style="background-image:var(--img-atelier)"></div><figcaption class="legende">L’atelier et ses sept pantins.</figcaption></figure>
+        <figure class="carte"><i class="gabarit"></i><div class="peinture" id="atelier" role="img" aria-label="Peinture à l’encre : un atelier où pendent sept pantins de bois" style="background-image:var(--img-atelier)"></div><figcaption class="legende">L’atelier et ses sept pantins.</figcaption></figure>
       </div>
     </div>
 
@@ -301,7 +312,7 @@ const MUDRAS = [
 const TOUCHES = ['KeyQ','KeyW','KeyE','KeyR','KeyT','KeyY','KeyA','KeyS','KeyD','KeyF','KeyG','KeyH'];
 const $ = id => document.getElementById(id);
 const scene = $('scene'), cercle = $('cercle'), coeur = $('coeur'), etat = $('etat');
-const large = matchMedia('(min-width:900px) and (min-aspect-ratio:11/10)'), calme = matchMedia('(prefers-reduced-motion:reduce)');
+const large = matchMedia('(min-width:760px) and (min-height:520px) and (min-aspect-ratio:11/10)'), calme = matchMedia('(prefers-reduced-motion:reduce)');
 const suite = REGLAGES.suite.map(n => MUDRAS.findIndex(m => m[0] === n)), nom = i => MUDRAS[i][1];
 
 /* Signes collés sur la planche : [signe, x %, y %], avant et après qu'elle a changé */
@@ -353,8 +364,32 @@ void main(){
   float A=corps+aureole*(.18+.35*c);
   gl_FragColor=vec4((vec3(.075,.068,.086)+(1.-ton)*.55)*A,A);
 }`;
+/* Relief de l'encre, calculé une fois : bruit doux, déformé comme une fuite dans le papier */
+const GRAINS = Float32Array.from({ length: 65536 }, Math.random);
+function grain(x, y) {
+  const i = Math.floor(x), j = Math.floor(y); let f = x - i, g = y - j; f = f * f * (3 - 2 * f); g = g * g * (3 - 2 * g);
+  const r = (j & 255) << 8, r2 = ((j + 1) & 255) << 8, a = i & 255, b = (i + 1) & 255;
+  return (GRAINS[r | a] * (1 - f) + GRAINS[r | b] * f) * (1 - g) + (GRAINS[r2 | a] * (1 - f) + GRAINS[r2 | b] * f) * g;
+}
+function nuage(x, y, o) { let s = 0, a = .5; for (let i = 0; i < o; i++) { s += a * grain(x, y); const X = 1.6 * x - 1.2 * y + 7.3; y = 1.2 * x + 1.6 * y + 7.3; x = X; a *= .5; } return s * .97 / (1 - 2 * a); }
+function champs(w, h, k, mode) {
+  const t = w * h, F = () => new Float32Array(t), r = { a: F(), g: F(), n: F(), c: F(), ton: new Uint8Array(t), image: new ImageData(w, h) };
+  for (let j = 0, i = 0; j < h; j++) for (let l = 0; l < w; l++, i++) {
+    const u = (l + .5) / w, y = (j + .5) / h, x = u * k, q = nuage(x * 2.6, y * 2.6, 3), p = nuage(x * 2.6 + 5.2, y * 2.6 + 1.3, 3);
+    const b = nuage(x * 3.4 + q * 1.9, y * 3.4 + p * 1.9, 5), c = nuage(x * 17 + q * 3, y * 17 + p * 3, 3);
+    r.c[i] = c; r.ton[i] = Math.max(0, Math.min(16, (b - .42) * 34));
+    if (mode) {
+      r.g[i] = Math.min(u * k * .9, (1 - u) * k * .9, y * .72, (1 - y) * 1.15);
+      r.n[i] = (b - .5) * .62 + (c - .5) * .10; r.a[i] = nuage(x * 9, y * .7 + 3, 4) * .34 * (1 - y) * .8;
+    } else {
+      r.a[i] = y * .62 + b * .5 + (c - .5) * .09 + .02;
+      r.g[i] = (Math.min(u * k, (1 - u) * k, y, 1 - y) - .012 - .03 * (b - .3) - .02 * (c - .5)) * 3;
+    }
+  }
+  return r;
+}
 function Encre(canvas, mode, finesse) {
-  const gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, preserveDrawingBuffer: false });
+  const gl = canvas.getContext('webgl', { failIfMajorPerformanceCaveat: true, premultipliedAlpha: true, alpha: true, preserveDrawingBuffer: false });
   const s = { niveau: 0, cible: 0, vitesse: .5, active: false };
   let u = null;
   if (gl) {
@@ -368,9 +403,28 @@ function Encre(canvas, mode, finesse) {
       u = Object.fromEntries(['r', 'L', 't', 'm'].map(k => [k, gl.getUniformLocation(pr, k)]));
     }
   }
-  if (!u) canvas.style.background = '#17151a';   // sans WebGL : simple fondu
+  // Sans WebGL (Garry's Mod, par exemple), la même encre est calculée point par point, en plus petit
+  const c2 = u ? null : canvas.getContext('2d');
+  let ch = null;
+  s.preparer = () => {
+    const k = canvas.clientWidth / canvas.clientHeight; if (!c2 || !isFinite(k) || !k || (ch && Math.abs(ch.k - k) < .01)) return;
+    const w = mode ? 480 : 320, h = Math.max(2, Math.min(900, Math.round(w / k)));
+    canvas.width = w; canvas.height = h; ch = champs(w, h, k, mode); ch.k = k;
+  };
+  s.vivante = !!u;
   s.peindre = t => {
-    if (!u) { canvas.style.opacity = mode ? s.niveau : 1 - s.niveau; return; }
+    canvas.style.visibility = (mode ? s.niveau < .002 : s.niveau > .998) ? 'hidden' : 'visible';
+    if (!u) {
+      s.preparer(); if (!ch) return;
+      const { a, g, n, c, ton, image } = ch, px = image.data, L = s.niveau, f = Math.min(1, L * 3), v = Math.min(1, L / .3), z = v * v * (3 - 2 * v), base = L * .98 - .18;
+      for (let i = 0, j = 0; i < a.length; i++, j += 4) {
+        const d = mode ? base - g[i] + n[i] * f + a[i] * z : Math.min(a[i] - L * 1.42, g[i]);
+        let A = d >= .018 ? 255 : d <= -.075 ? 0 : 0;
+        if (d > -.075 && d < .018) { const q = d > 0 ? d / .018 : 0, e = d < 0 ? (d + .075) / .075 : 1; A = 255 * Math.min(1, q + (1 - q) * e * e * (.18 + .35 * c[i])); }
+        px[j] = 19 + ton[i]; px[j + 1] = 17 + ton[i]; px[j + 2] = 22 + ton[i]; px[j + 3] = A;
+      }
+      c2.putImageData(image, 0, 0); return;
+    }
     const f = Math.min(devicePixelRatio || 1, 2) * finesse, w = Math.max(2, canvas.clientWidth * f | 0), h = Math.max(2, canvas.clientHeight * f | 0);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     gl.viewport(0, 0, w, h); gl.uniform2f(u.r, w, h); gl.uniform1f(u.L, s.niveau); gl.uniform1f(u.t, t); gl.uniform1f(u.m, mode); gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -386,26 +440,29 @@ function boucle(ms) {
   for (const e of [noir, deborde]) {
     const bouge = Math.abs(e.cible - e.niveau) > .001;
     if (bouge) e.niveau = calme.matches ? e.cible : e.niveau + Math.sign(e.cible - e.niveau) * Math.min(Math.abs(e.cible - e.niveau), dt * e.vitesse);
-    if (bouge || (e.active && !calme.matches && e.niveau < 1) || e.sale) { e.peindre(horloge); e.sale = false; }
+    if (bouge || (e.vivante && e.active && !calme.matches && e.niveau < 1) || e.sale) { e.peindre(horloge); e.sale = false; }
   }
 }
 noir.sale = deborde.sale = true; requestAnimationFrame(boucle);
+setTimeout(() => { deborde.preparer(); noir.preparer(); }, 1200);
 new ResizeObserver(() => { noir.sale = deborde.sale = true; }).observe($('livre'));
 
 /* ---------- Feuilleter ---------- */
 const faces = [...document.querySelectorAll('.face')], feuillets = [...document.querySelectorAll('.feuillet')];
 let page = 0, pos = 0, fautes = 0, noyades = 0, bloque = false, leve = false, precedent = -1, souffle = null;
+function figer(e, oui) { e.toggleAttribute('inert', oui); }
 const double = p => Math.ceil(p / 2);   // page seule -> double page
 function montrer(p) {
   page = p; const k = double(p);
   scene.classList.toggle('close', p === 0);
   for (const f of feuillets) {
     const i = +f.dataset.f, tourne = k > i;
+    f.classList.toggle('tourne', tourne);
     f.style.transform = large.matches ? (tourne ? `rotateY(-180deg) translateZ(${-(i + 1) * 1.5}px)` : `rotateY(0deg) translateZ(${(3 - i) * 1.5}px)`) : '';
   }
   for (const f of faces) {
     const q = +f.dataset.p, vue = large.matches ? double(q) === k : q === p;
-    f.classList.toggle('vue', q === p); f.inert = !vue; f.setAttribute('aria-hidden', !vue);
+    f.classList.toggle('vue', q === p); figer(f, !vue); f.setAttribute('aria-hidden', !vue);
   }
   $('avant').disabled = p <= 1; $('apres').disabled = large.matches ? k >= 3 : p >= 6;
   noir.active = large.matches ? k === 3 : p === 6; noir.sale = true;
@@ -431,8 +488,10 @@ large.addEventListener('change', () => montrer(page));
 
 /* La lampe suit la main */
 const lueur = $('lueur');
+let lampe = 0;
 addEventListener('pointermove', e => {
-  if (e.pointerType !== 'mouse') return;
+  if (e.pointerType !== 'mouse' || e.timeStamp - lampe < 40) return;
+  lampe = e.timeStamp;
   const r = lueur.getBoundingClientRect();
   const doux = v => Math.max(8, Math.min(92, 50 + (v * 100 - 50) * .7)) + '%';
   lueur.style.setProperty('--x', doux((e.clientX - r.left) / r.width)); lueur.style.setProperty('--y', doux((e.clientY - r.top) / r.height));
@@ -508,7 +567,7 @@ function lever() {
   couper(); leve = true; etat.textContent = 'L’encre se retire.';
   setTimeout(() => {
     frapper('解');
-    $('ordre').classList.add('leve'); secret.removeAttribute('aria-hidden'); if (!large.matches) scene.scrollTo({ top: 0, behavior: 'smooth' }); $('rituel').inert = true;
+    $('ordre').classList.add('leve'); secret.removeAttribute('aria-hidden'); if (!large.matches) scene.scrollTo({ top: 0, behavior: 'smooth' }); figer($('rituel'), true);
     noir.vitesse = .3; noir.cible = 1; deborde.cible = 0; deborde.vitesse = .3; fautes = 0;
   }, 650);
 }
@@ -517,7 +576,7 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') return aller(1);
   if (e.key === 'ArrowLeft') return aller(-1);
   if (e.key === 'Escape') return refermer();
-  const i = TOUCHES.indexOf(e.code); if (i >= 0 && noir.active) jouer(i);
+  const i = e.code ? TOUCHES.indexOf(e.code) : 'azertyqsdfgh'.indexOf(e.key); if (i >= 0 && noir.active) jouer(i);
 });
 montrer(0);
 }
